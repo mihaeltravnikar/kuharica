@@ -819,7 +819,7 @@ async function exportPDF(){
   const C=CK(),items=shopping(),W=210,H=297,M=12;let y=15;
   const P=curP(),st=fromIso(P.start),dl2=d=>d.toLocaleDateString('sl-SI',{day:'numeric',month:'numeric',year:'numeric'}),ds=d=>d.getDate()+'. '+(d.getMonth()+1)+'.';
   doc.setFont('dv','bold');doc.setFontSize(17);doc.setTextColor(42,51,46);doc.text('Nakupovalni listek',M,y);
-  doc.setFontSize(11);doc.text('Plan: '+dl2(addD(st,-1))+' – '+dl2(addD(st,11)),W-M,y,{align:'right'});y+=5.5;
+  doc.setFontSize(11);doc.text('Plan: '+dshort(st)+' – '+dl2(addD(st,13)),W-M,y,{align:'right'});y+=5.5;
   doc.setFont('dv','normal');doc.setFontSize(8.5);doc.setTextColor(118,128,122);
   doc.text('Kuhanje: ned '+ds(addD(st,-1))+', sre '+ds(addD(st,2))+', ned '+ds(addD(st,6))+', sre '+ds(addD(st,9)),M,y);y+=4;doc.text('Ustvarjeno: '+dl2(new Date())+' ob '+new Date().toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'}),M,y);
   const tot=items.filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0);
@@ -851,7 +851,7 @@ async function exportPDF(){
    doc.text(nm,x+cb+1.6,yy);if(r.q)doc.text(r.q,x+cw,yy,{align:'right'});
    doc.setDrawColor(232,236,230);doc.setLineWidth(.15);doc.line(x+cb+1.6,yy+rh*.3,x+cw,yy+rh*.3)}
   const buf=doc.output('arraybuffer');
-  const fn='nakupovalni-listek-'+isoD(addD(fromIso(curP().start),-1))+'.pdf';
+  const fn='nakupovalni-listek-'+isoD(fromIso(curP().start))+'.pdf';
   if(dl)await dl.save({filename:fn,data:buf});else doc.save(fn);
   toast('PDF shranjen');
  }catch(e){const c=e&&e.code;toast(c==='declined'?'Shranjevanje preklicano':c==='host_unavailable'?'Odpri app v brskalniku za shranjevanje PDF':'PDF ni uspel')}

@@ -1,5 +1,8 @@
 # Zgodovina sprememb
 
+## v2.6.1 – 12. 12. 2026
+- Popravek: obdobje plana na PDF je enako kot v appu (ponedeljek – nedelja, 14 dni); ime datoteke vsebuje ponedeljek začetka plana
+
 ## v2.6 – 12. 12. 2026
 - PDF nakupovalni listek je vedno na enem A4 listu: kategorije v 2–4 stolpcih, velikost pisave se samodejno prilagodi dolžini seznama
 - Kompaktna glava: obdobje plana, dnevi kuhanja, čas izdelave in ocena nakupa
