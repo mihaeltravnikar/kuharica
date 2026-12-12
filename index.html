@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<script>try{var t=localStorage.getItem('kuharica-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moja kuharska knjiga</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-024F}
+
+/* VOICE everyday kitchen tool, used one-handed on a phone in the shop and at the stove
+   IDEA a fridge door: this week's lunchboxes as photo cards, a market list, a recipe box
+   PICTURE the week itself: a strip of seven photo tiles, each day's dish, protein marked
+   COLOUR white ground, basil green, tomato accent; food photos carry the colour
+   TYPE Outfit display + Inter (self-hosted)
+   LAYOUT slim header; desktop top tabs, phone bottom tab bar; cards in fluid grids */
+:root{color-scheme:light;--ld0:#ffffff;--ld1:#2a221b;--ld2:#4a3f33;--ld3:#7d7062;--ld4:#fbf8f2;--ld5:#33291f;--ld6:#f4efe6;--ld7:#ebe3d6;--ld8:#85796b;--ld9:#4f7d58;--ld10:#e9f1e4;--ld11:#c2613f;--ld12:#fbe9df;--ld13:#eef3e8;--ld14:#5c8f64;--ld15:#ffffff;--ld16:#e48d6f;--ld17:#fbe4da;--ld18:#b2523a;--ld19:#f6ecd4;--ld20:#8f6418;--ld21:#efe6ef;--ld22:#74507a;--ld23:#f5eed0;--ld24:#7a6213;--ld25:#e4ecf2;--ld26:#3f6a88;--ld27:#e4f0df;--ld28:#45784b;--ld29:#eef3e6;--ld30:#f3f6ec;--ld31:#fcefe6;--ld32:#efc6b6;--ld33:#e4ecf2;--card:var(--ld0);--h:var(--ld1);--t2:var(--ld2);--t3:var(--ld3);--bg:var(--ld4);--ink:var(--ld5);--soft:var(--ld6);--line:var(--ld7);--mut:var(--ld8);--leaf:var(--ld9);--leafbg:var(--ld10);--tom:var(--ld11);--tombg:var(--ld12);--band:var(--ld13);--btn:var(--ld14);--btnink:var(--ld15);--coral:var(--ld16)}
+:root[data-theme=light]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ld0:#2a241e;--ld1:#f6efe4;--ld2:#ddd3c4;--ld3:#a99d8b;--ld4:#1d1915;--ld5:#efe7da;--ld6:#262019;--ld7:#3a3128;--ld8:#a89c8a;--ld9:#a8cf9f;--ld10:#263123;--ld11:#eba27f;--ld12:#3b2a21;--ld13:#241f19;--ld14:#8fbf86;--ld15:#15200f;--ld16:#d98466;--ld17:#3b2620;--ld18:#f0a68c;--ld19:#3a3020;--ld20:#e6c27e;--ld21:#332833;--ld22:#d7b5dc;--ld23:#36301c;--ld24:#e2cf86;--ld25:#222c33;--ld26:#a9c9e2;--ld27:#24301f;--ld28:#a8d39a;--ld29:#252d1f;--ld30:#252d1f;--ld31:#33261f;--ld32:#5e4234;--ld33:#222c33}}
+:root[data-theme=dark]{color-scheme:dark;--ld0:#2a241e;--ld1:#f6efe4;--ld2:#ddd3c4;--ld3:#a99d8b;--ld4:#1d1915;--ld5:#efe7da;--ld6:#262019;--ld7:#3a3128;--ld8:#a89c8a;--ld9:#a8cf9f;--ld10:#263123;--ld11:#eba27f;--ld12:#3b2a21;--ld13:#241f19;--ld14:#8fbf86;--ld15:#15200f;--ld16:#d98466;--ld17:#3b2620;--ld18:#f0a68c;--ld19:#3a3020;--ld20:#e6c27e;--ld21:#332833;--ld22:#d7b5dc;--ld23:#36301c;--ld24:#e2cf86;--ld25:#222c33;--ld26:#a9c9e2;--ld27:#24301f;--ld28:#a8d39a;--ld29:#252d1f;--ld30:#252d1f;--ld31:#33261f;--ld32:#5e4234;--ld33:#222c33}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:650;letter-spacing:-.015em;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:var(--ink);padding-top:max(18px,env(safe-area-inset-top,0px))}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px}
+header h1{font-size:clamp(26px,4vw,36px)}
+.sync{font-size:13px;color:var(--mut)}
+nav.top{display:flex;gap:4px}
+nav.top button{border:0;background:transparent;color:var(--mut);padding:12px 18px;border-radius:14px 14px 0 0;font-weight:600;min-height:46px;display:flex;gap:8px;align-items:center}
+nav.top button[aria-current=true]{background:var(--bg);color:var(--ink)}
+nav.bot{display:none}
+main{padding-top:28px;padding-bottom:48px}
+.sec{margin-bottom:36px}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.sh h2{font-size:clamp(22px,3vw,28px)}
+.lead{color:var(--mut);margin:4px 0 0;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{border:0;padding:0;text-align:left;background:var(--soft);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.day .ph{aspect-ratio:4/3}
+.day .tx{padding:8px 10px 10px;font-size:13px;line-height:1.35}
+.day b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.day .nm{font-weight:600;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.day.today{box-shadow:0 0 0 2px var(--coral)}
+.ph{position:relative;background:var(--c,#999);overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .ini{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(18px,3vw,26px)/1 Outfit,sans-serif;color:#fff;opacity:.9}
+.ph .hp{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:#b5523d;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill.hp{background:var(--tombg);color:var(--tom)}
+.pill.ok{background:var(--leafbg);color:var(--leaf)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 2px rgba(40,60,50,.04);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.card .ph{aspect-ratio:16/10}
+.card .bd{padding:14px 16px 4px;display:grid;gap:8px;align-content:start}
+.card .when{font-size:13px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card h3{font-size:20px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut)}
+.meta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.meta svg.i{width:15px;height:15px}
+.meta .p{color:var(--tom);font-weight:700}
+.acts{display:flex;align-items:center;gap:6px;padding:10px 12px 12px;flex-wrap:wrap}
+.ib{border:0;background:var(--soft);border-radius:12px;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:600;font-size:14px}
+.ib.pri{background:var(--btn);color:var(--btnink)}
+.ib.ghost{background:transparent;border:1px solid var(--line)}
+.sp{flex:1}
+.step{display:inline-flex;align-items:center;background:var(--soft);border-radius:12px;height:44px}
+.step button{border:0;background:none;width:40px;height:44px;font-size:18px}
+.step span{min-width:58px;text-align:center;font-weight:600;font-size:14px;white-space:nowrap}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+select.frm{border:0;background:var(--leafbg);color:var(--leaf);font-weight:600;font-size:14px;width:auto;min-height:34px;padding:4px 8px;border-radius:999px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:700;background:var(--btn);color:var(--btnink);display:inline-flex;align-items:center;gap:8px}
+.btn.tom{background:var(--coral);color:#fff}
+.btn.ghost{background:transparent;color:var(--leaf);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sess{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.sess b{font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.fbar .search{flex:1 1 260px;position:static;padding:0}
+.tabs{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:2px}
+.tabs button{border:0;background:none;border-radius:11px;padding:8px 16px;min-height:40px;font-weight:700;font-size:15px;color:var(--mut)}
+.tabs button span{font-weight:600;font-size:12px;color:var(--mut);margin-left:4px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
+.frow .sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+.tog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:700;font-size:14px}
+.tog svg.i{width:17px;height:17px}
+.tog[aria-pressed=true]{background:var(--leafbg);border-color:var(--leaf);color:var(--leaf)}
+.tog.hp[aria-pressed=true]{background:var(--tombg);border-color:var(--tom);color:var(--tom)}
+.dd{position:relative}
+.ddb{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--soft);border-radius:12px;padding:8px 10px 8px 14px;min-height:42px;font-weight:600;font-size:14px;color:var(--ink)}
+.ddb svg.i{width:17px;height:17px}
+.ddb .car{width:16px;height:16px;color:var(--mut);transition:transform .15s}
+.dd.open .car{transform:rotate(180deg)}
+.ddb.on{background:var(--leafbg);color:var(--leaf)}
+.ddp{position:absolute;left:0;top:calc(100% + 6px);z-index:10;min-width:230px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(30,45,38,.14);padding:6px;display:grid}
+.ddp button{border:0;background:none;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px}
+.ddp button:hover{background:var(--soft)}
+.ddp button.sel{background:var(--leafbg);color:var(--leaf);font-weight:700}
+.ddp svg.i{width:18px;height:18px}
+.clr{border:0;background:none;color:var(--tom);font-weight:700;font-size:14px;min-height:42px;padding:0 8px}
+@media(max-width:720px){.tabs{width:100%}.tabs button{flex:1;padding:8px 6px;white-space:nowrap}.frow .sep{display:none}.dd{position:static}.frow{position:relative}.ddp{left:0;right:0;top:auto;margin-top:6px}}
+.okbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:var(--leafbg);color:var(--leaf);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.okbar>svg.i{width:32px;height:32px;stroke-width:2.6;flex:none}
+.okbar div{flex:1 1 200px;display:grid}
+@media(max-width:600px){.okbar .btn{flex:1 1 100%;justify-content:center}}.okbar b{font-size:17px}.okbar span{color:var(--ink);font-size:14px}
+.prog.full i{background:var(--leaf)}
+.pill.ok{background:var(--leafbg);color:var(--leaf)}
+.empty{background:var(--soft);border-radius:20px;padding:28px;display:grid;gap:10px;justify-items:start}
+.slot0{border:2px dashed var(--line);background:var(--soft);border-radius:20px;min-height:260px;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--mut);font-size:15px}
+.slot0 svg.i{width:34px;height:34px;color:var(--leaf)}.slot0 b{color:var(--ink);font-size:16px}
+.slot0:hover{border-color:var(--leaf)}
+.card .when .x{border:0;background:none;width:36px;height:36px;font-size:20px;color:var(--mut)}
+.addp{position:absolute;right:56px;top:8px;height:40px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#2a332e;display:inline-flex;align-items:center;gap:4px;padding:0 12px 0 9px;font-weight:700;font-size:13px}
+.addp svg.i{width:16px;height:16px}.addp.on{background:#ec9a86;color:#fff}
+.pickbar{display:flex;align-items:center;gap:10px;background:var(--tombg);border-radius:16px;padding:10px 12px 10px 16px;margin-bottom:12px}
+.pickbar .btn{min-height:40px;padding:8px 16px}
+.tabs svg.i{width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+.mph{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mph em{font-style:normal;font:600 12px/1 Inter,sans-serif;background:var(--tombg);color:var(--tom);padding:3px 8px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.mph.nx{border-color:var(--coral)}
+.gplay{border:0;background:var(--soft);border-radius:10px;width:30px;height:30px;display:grid;place-items:center;flex:none}
+.gplay svg.i{width:15px;height:15px}
+.wkh{font:700 19px/1.2 Outfit,Inter,system-ui,sans-serif;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}.wkh span{font:500 14px/1 Inter,sans-serif;color:var(--mut)}
+.mp7wrap{overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.mp7{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr)) 6px repeat(2,minmax(150px,1fr));gap:10px}
+.mph{font:700 15px/1.2 Outfit,Inter,system-ui,sans-serif;padding:2px 2px 4px;border-bottom:2px solid var(--line)}
+.mph.wk{color:var(--tom);border-color:var(--tombg)}
+.mpc{display:grid}
+.mpc>.card,.mpc>.slot0{height:100%}
+.mpc .slot0{min-height:230px}
+.mpc .card.pc .when .x{width:28px;height:28px}
+.mpc .card.pc h3{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mpc .card.pc .ib.pri{min-width:40px;padding:0}
+.ph3{font-size:18px;margin:6px 0 10px}
+.mp5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.mp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:calc(40% + 4.8px)}
+.mp5 .slot0,.mp2 .slot0{min-height:250px}
+.card.pc h3{font-size:16px}
+.card.pc .bd{padding:10px 12px 2px;gap:6px}
+.card.pc .acts{padding:8px 10px 10px}
+.card.pc .ph{aspect-ratio:4/3}
+.card.pc .acts{flex-wrap:nowrap;gap:4px}.card.pc .ib.pri{padding:0 10px}.card.pc .step button{width:32px}.card.pc .step span{min-width:24px}
+@media(max-width:1000px){.mp5{grid-template-columns:repeat(5,minmax(170px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mp5>*{scroll-snap-align:start}.mp2{max-width:none;grid-template-columns:repeat(2,minmax(170px,1fr))}}
+.chip svg.i{width:18px;height:18px}
+.tag{display:inline-flex!important;align-items:center;gap:4px}.tag svg.i{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--leafbg);color:var(--leaf);border-color:var(--leaf)}
+.search{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 6px}
+.search input{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:48px}
+.rc{border:0;padding:0;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.rc .ph{aspect-ratio:16/10}
+.rc .bd{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
+.rc h3{font-size:18px}
+.fav{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#5e9277;display:grid;place-items:center}
+.fav[aria-pressed=true]{background:#5e9277;color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.tag.t{background:var(--leafbg);color:var(--leaf)}
+.list{column-count:3;column-gap:28px}.list>*{break-inside:avoid;margin-bottom:10px;display:block}
+@media(max-width:1000px){.list{column-count:2}}@media(max-width:640px){.list{column-count:1}}
+.grp h3{font-size:17px;padding:10px 14px;margin:0 0 4px;border-radius:12px;border:1px solid var(--line);border-left:5px solid var(--leaf);background:var(--card);color:var(--leaf)}
+.grp h3{display:flex;align-items:center;gap:9px}.grp h3 svg.i{width:22px;height:22px}
+.a-m{--bgc:var(--ld17);--ac:var(--ld18)}.a-s{--bgc:var(--ld19);--ac:var(--ld20)}.a-k{--bgc:var(--ld21);--ac:var(--ld22)}.a-t{--bgc:var(--ld23);--ac:var(--ld24)}.a-l{--bgc:var(--ld25);--ac:var(--ld26)}.a-z{--bgc:var(--ld27);--ac:var(--ld28)}
+.grp.pantry h3{}
+.it{display:flex;align-items:center;gap:12px;padding:4px 0;border-bottom:1px solid var(--line);min-height:52px}
+.it input{width:24px;height:24px;accent-color:var(--leaf);flex:none}
+.it label{flex:1;cursor:pointer;padding:10px 0}
+.it .q{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600}
+.it.done label,.it.done .q{text-decoration:line-through;opacity:.45}
+.slot0 .sa{border:0;background:none;display:grid;justify-items:center;gap:6px;color:inherit;font:inherit;cursor:pointer;padding:8px}
+.slot0 .own{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px/1 Inter,sans-serif;display:inline-flex;gap:6px;align-items:center;cursor:pointer;margin-top:6px}.slot0 .own svg{width:15px;height:15px}
+.ownc .ownp{aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);color:var(--mut)}.ownc .ownp svg{width:40px;height:40px}
+.owni{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:6px}
+.when .wa{display:inline-flex;gap:2px}.x.sw svg{width:15px;height:15px}
+.budget{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px}
+.budget label{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.budget input[type=number]{width:84px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.budget input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf)}.pill.over{background:var(--tombg);color:var(--tom)}.pill.okb{background:var(--leafbg);color:var(--leaf)}
+article.card .ph,article.card h3{cursor:pointer}
+.hrow{margin:26px 0 0}.hh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.hh h3{font:700 21px/1.2 Outfit,Inter,system-ui,sans-serif;margin:0}.hh h3 span{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:4px}
+.hh .row{gap:6px;flex-wrap:nowrap}.lnk{border:0;background:none;color:var(--leaf);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px 8px}
+.arw{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--ink)}.arw svg{width:18px;height:18px}
+.scroller{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,22%,240px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mini{scroll-snap-align:start;border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:0;overflow:hidden;text-align:left;display:grid;align-content:start;cursor:pointer;color:var(--ink)}
+.mini .ph{aspect-ratio:4/3}.mini .mn{font:700 15px/1.25 Inter,sans-serif;padding:10px 12px 4px}.mini .mm{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;color:var(--mut);padding:0 12px 12px}.mini .mm svg{width:13px;height:13px}.mini .mm em{font-style:normal;color:var(--tom);font-weight:600}.mini .mm .st{color:#b98318}
+.cta{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(160px,1fr) auto;gap:10px 18px;align-items:stretch;margin:30px 0 6px;padding:0 24px 0 26px;min-height:170px;border-radius:22px;border:1px solid var(--line);background:var(--ld29);color:var(--h)}
+.cta .ctx{display:grid;gap:5px;align-content:center;padding:22px 0;min-width:0}.cta h3{font:650 24px/1.15 Outfit,Inter,sans-serif;letter-spacing:-.01em;margin:0;color:var(--h)}.cta p{margin:0;color:var(--t2);font-size:14px;max-width:60ch}
+.cta .rbt{display:flex;flex-direction:column;justify-content:center;justify-self:end;padding:22px 0}
+.rimg.cimg{background:url(images/cta-prep.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.diet{margin-top:30px}.diet .tabs{margin-bottom:8px}.diet .tabs span{color:var(--mut);font-size:12px;margin-left:4px}
+.today{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}.tcard,.tnext{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 14px 8px 8px;cursor:pointer;text-align:left;color:var(--ink)}
+.tcard .ph{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none}.tcard span,.tnext span{display:grid}.tcard small,.tnext small{color:var(--mut);font-size:12px}.tnext{padding:14px 16px}.tnext svg{width:20px;height:20px;color:var(--tom)}.tcard.empty{cursor:default;padding:14px 16px}
+.dnote{margin:14px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;display:grid;gap:6px;font-size:14px}.dnote .tag{margin-right:6px}
+@media (max-width:760px){.scroller{grid-auto-columns:62%}.arw{display:none}.cta{grid-template-columns:1fr;padding:0 18px 18px;gap:6px}.cta .rimg{order:-1;height:130px;margin:0 -18px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.cta .ctx{padding:0}.cta .rbt{justify-self:start;padding:6px 0 0}}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.thm{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px/1 Inter,sans-serif;cursor:pointer}.thm svg.i{width:18px;height:18px}
+@media(max-width:560px){.thm span{display:none}.thm{padding:9px}}
+.remind{--rbg:var(--ld30);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(160px,1fr) auto;gap:10px 18px;align-items:stretch;border:1px solid var(--line);border-radius:22px;padding:0 24px 0 26px;margin:18px 0 12px;min-height:170px;background:var(--rbg);color:var(--h)}
+.remind.on{--rbg:var(--ld31)}
+.remind .rtx{display:grid;gap:5px;min-width:0;align-content:center;padding:22px 0}.remind .rtx b{font:650 24px/1.15 Outfit,Inter,sans-serif;letter-spacing:-.01em;color:var(--h)}.remind .rtx span{font-size:14px;color:var(--t2)}.remind .rtx small{font-size:12.5px;color:var(--t3)}
+.remind .rimg{background:url(images/remind-c.webp) 62% center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.rbadge{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 Inter,sans-serif;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--leaf);margin-bottom:4px}.rbadge svg.i{width:14px;height:14px}
+.rbadge.clk{cursor:pointer;color:var(--tom);border-color:var(--ld32)}.rbadge.clk:hover{background:var(--tombg)}
+.remind .rbt{display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:stretch;justify-self:end;padding:22px 0}
+.remind .rbt .btn.ghost{background:var(--card);color:var(--leaf)}
+@media(max-width:760px){.remind{grid-template-columns:1fr;padding:0 18px 18px;gap:6px}.remind .rimg{order:-1;height:130px;margin:0 -18px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.remind .rtx{padding:0}.remind .rbt{flex-direction:row;flex-wrap:wrap;justify-self:stretch;justify-content:flex-start;padding:6px 0 0}}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.ptabs button{display:grid;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 14px;cursor:pointer}
+.ptabs button span{font-size:13px;color:var(--mut)}.ptabs button[aria-pressed=true]{border-color:var(--leaf);background:var(--leafbg)}
+details.cart{border:1px solid var(--line);border-radius:18px;margin-bottom:14px;background:var(--bg)}details.cart summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}details.cart summary span{color:var(--mut);font-size:13px}
+.cl{display:grid;padding:0 8px 10px}.cl a{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}.cl a:hover{background:var(--soft)}.cl .n{font-weight:700;color:var(--leaf)}.cl .p{color:var(--mut);font-variant-numeric:tabular-nums}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:16px}
+.stars{display:inline-flex;gap:2px}.stars button{border:0;background:none;padding:4px;cursor:pointer;color:var(--line);display:grid;place-items:center;border-radius:8px}
+.stars button svg{width:24px;height:24px;fill:currentColor;stroke:none}.stars.big button svg{width:30px;height:30px}
+.stars button.on{color:#e8b04a}.stars button:hover{background:var(--soft)}
+.tag.sr{color:#b98318}.tag.sr svg{fill:#e8b04a;stroke:none}.tog.st svg{fill:#e8b04a;stroke:none}
+.steps .stx{margin-bottom:6px}
+.sqs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sqs .min,.sqs .sq{display:inline-flex;align-items:center;gap:5px;font:500 13px/1.2 Inter,sans-serif;padding:5px 9px;border-radius:999px;margin:0}
+.sqs .min{background:var(--tombg);color:var(--tom)}.sqs .min.est{opacity:.7}.sqs .min svg{width:14px;height:14px}
+.sqs .sq{background:var(--band);color:var(--ink)}.sqs .sq b{font-variant-numeric:tabular-nums;color:var(--leaf)}
+.sqs.big{margin:4px 0 18px}.sqs.big .sq{font-size:17px;padding:8px 13px}
+.it .frz{font:600 11px/1 Inter,sans-serif;font-style:normal;background:var(--ld33);color:var(--ld26);padding:3px 7px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.it .pr{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut);min-width:52px;text-align:right}
+.it .so{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--leaf);flex:none;text-decoration:none}
+.it .so:hover{background:var(--band)}.it .so svg{width:18px;height:18px}
+.it.done .pr{opacity:.45;text-decoration:line-through}
+.est{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.est .big{display:grid}.est .big b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}.est .big span{font-size:13px;color:var(--mut)}
+.est .sm{display:grid;font-size:14px}.est .sm b{font-variant-numeric:tabular-nums}.est .sm span{font-size:12px;color:var(--mut)}
+.est .sp{flex:1}.est .note{flex-basis:100%;font-size:12px;color:var(--mut)}
+.it .x{border:0;background:none;width:44px;height:44px;color:var(--mut);font-size:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.prog{flex:1 1 180px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--leaf)}
+.add{display:flex;gap:8px;margin:12px 0}
+.add input{flex:1;font-size:16px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+.ov.on{display:block}
+.hero{position:relative;height:clamp(220px,38vh,380px);background:var(--c)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.65))}
+.hero .tb{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:max(14px,env(safe-area-inset-top,0px)) max(4vw,16px) 0}
+.hero .tb button{border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:14px;height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.hero h2{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:18px;color:#fff;font-size:clamp(28px,5vw,44px);text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.stat{background:var(--soft);border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-size:18px;white-space:nowrap}
+.stat span{font-size:12px;color:var(--mut)}
+.stat.hp{background:var(--tombg)}.stat.hp b{color:var(--tom)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;padding-bottom:48px}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;padding:12px 0 12px 46px;position:relative;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--leafbg);color:var(--leaf);display:grid;place-items:center;font-weight:700}
+.min{white-space:nowrap;color:var(--tom);font-weight:600;font-size:14px}
+.note{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:15px;margin:16px 0}
+.cm{min-height:100%;display:grid;grid-template-rows:auto auto 1fr auto}
+.cmh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:10px}
+.cmh .ib{background:var(--soft)}
+.dots{display:flex;gap:4px;padding-bottom:10px}
+.dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--c,var(--leaf))}
+.cmb{padding-top:10px;padding-bottom:24px}
+.cmb .rn{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--mut);font-size:14px}
+.cmb .rn i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cmb p.big{font-size:clamp(22px,3.4vw,30px);line-height:1.35;margin:10px 0 22px;max-width:34em}
+.timer{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.clock{font:700 clamp(44px,9vw,72px)/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.clock.end{color:var(--tom)}
+.cmnav{display:flex;gap:10px;padding:12px max(4vw,16px) max(14px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg);position:sticky;bottom:0}
+.cmnav .btn{flex:1;justify-content:center;min-height:58px;font-size:17px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:10px;padding:6px 12px;font-weight:600;font-size:14px;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+@media(max-width:900px){.week{grid-template-columns:repeat(7,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.week .day{scroll-snap-align:start}}
+@media(max-width:720px){
+ nav.top{display:none}
+ nav.bot{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav.bot button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:600;color:var(--mut);min-height:60px}
+ nav.bot button[aria-current=true]{color:var(--leaf)}
+ .rgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding-top:18px}
+}
+@media(min-width:721px){body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.remind .rimg,.rimg.cimg{border-radius:0}
+:root[data-theme=dark] .remind .rimg,:root[data-theme=dark] .rimg.cimg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 28%,rgba(0,0,0,.85) 42%,#000 50%,#000 56%,rgba(0,0,0,.85) 64%,rgba(0,0,0,.45) 76%,rgba(0,0,0,.12) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 28%,rgba(0,0,0,.85) 42%,#000 50%,#000 56%,rgba(0,0,0,.85) 64%,rgba(0,0,0,.45) 76%,rgba(0,0,0,.12) 88%,transparent 100%);filter:brightness(.78) saturate(.95) contrast(1.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .remind .rimg,:root:not([data-theme=light]) .rimg.cimg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 28%,rgba(0,0,0,.85) 42%,#000 50%,#000 56%,rgba(0,0,0,.85) 64%,rgba(0,0,0,.45) 76%,rgba(0,0,0,.12) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.45) 28%,rgba(0,0,0,.85) 42%,#000 50%,#000 56%,rgba(0,0,0,.85) 64%,rgba(0,0,0,.45) 76%,rgba(0,0,0,.12) 88%,transparent 100%);filter:brightness(.78) saturate(.95) contrast(1.05)}}
+@media(max-width:760px){:root[data-theme=dark] .remind .rimg,:root[data-theme=dark] .rimg.cimg{-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}}
+@media(max-width:760px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .remind .rimg,:root:not([data-theme=light]) .rimg.cimg{-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}}
+:root[data-theme=dark] .remind,:root[data-theme=dark] .cta{grid-template-columns:minmax(0,1.1fr) minmax(200px,1.35fr) auto}
+:root[data-theme=dark] .remind .rimg,:root[data-theme=dark] .rimg.cimg{margin-left:-90px;margin-right:-120px;background-position:38% center}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .remind,:root:not([data-theme=light]) .cta{grid-template-columns:minmax(0,1.1fr) minmax(200px,1.35fr) auto}:root:not([data-theme=light]) .remind .rimg,:root:not([data-theme=light]) .rimg.cimg{margin-left:-90px;margin-right:-120px;background-position:38% center}}
+@media(max-width:760px){:root .remind,:root .cta{grid-template-columns:1fr!important}:root .remind .rimg,:root .rimg.cimg{margin:0 -18px!important}}
+.remind .rtx,.cta .ctx,.remind .rbt,.cta .rbt{position:relative;z-index:1}
+:root[data-theme=dark] .remind .rimg{background:url(images/remind-c.webp) center 48%/cover no-repeat;margin-right:-70px;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.15) 20%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.9) 55%,#000 62%,#000 72%,rgba(0,0,0,.6) 82%,rgba(0,0,0,.2) 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.15) 20%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.9) 55%,#000 62%,#000 72%,rgba(0,0,0,.6) 82%,rgba(0,0,0,.2) 92%,transparent 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .remind .rimg{background:url(images/remind-c.webp) center 48%/cover no-repeat;margin-right:-70px;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.15) 20%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.9) 55%,#000 62%,#000 72%,rgba(0,0,0,.6) 82%,rgba(0,0,0,.2) 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.15) 20%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.9) 55%,#000 62%,#000 72%,rgba(0,0,0,.6) 82%,rgba(0,0,0,.2) 92%,transparent 100%)}}
+@media(max-width:760px){:root .remind .rimg{background:url(images/remind-c.webp) 62% center/cover no-repeat!important}}
+@media(min-width:761px){.remind,.cta{min-height:200px;height:auto}}@media(min-width:761px) and (max-width:1099px){.remind,.cta{min-height:245px}}@media(min-width:761px){.remind .rtx b,.cta h3{font-size:24px}}
+@media(min-width:761px){:root .remind,:root[data-theme] .remind{grid-template-columns:calc(50% - 26px) minmax(0,1fr) auto!important}}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--cbb);border-radius:7px;background:var(--card);cursor:pointer;display:inline-grid;place-content:center;transition:background .15s,border-color .15s}
+input[type=checkbox]:hover{border-color:var(--leaf)}
+input[type=checkbox]:checked{background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--leaf)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.budget input[type=checkbox]{width:20px;height:20px;border-radius:6px}
+:root{--cbb:#cfc4b4}:root[data-theme=dark]{--cbb:#5a4e40}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cbb:#5a4e40}}
+:root[data-theme=dark] input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315200f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315200f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M2 8h20M9 4h6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+<symbol id="a-m" viewBox="0 0 24 24"><path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/></symbol>
+<symbol id="a-s" viewBox="0 0 24 24"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M9 13h6"/></symbol>
+<symbol id="a-k" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+<symbol id="a-t" viewBox="0 0 24 24"><path d="M12 21V8"/><path d="M12 8c-2-1-3-3-3-5 2 0 3 1.5 3 3 0-1.5 1-3 3-3 0 2-1 4-3 5z"/><path d="M12 13c-2.5 0-4-1.5-4.5-4 2.5 0 4 1.5 4.5 4zm0 0c2.5 0 4-1.5 4.5-4-2.5 0-4 1.5-4.5 4z"/><path d="M12 18c-2.5 0-4-1.5-4.5-4 2.5 0 4 1.5 4.5 4zm0 0c2.5 0 4-1.5 4.5-4-2.5 0-4 1.5-4.5 4z"/></symbol>
+<symbol id="a-l" viewBox="0 0 24 24"><path d="M9 2h6v3l2 3v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8l2-3z"/><path d="M7 12h10"/></symbol>
+<symbol id="a-z" viewBox="0 0 24 24"><path d="M2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7zM8.64 14l-2.05-2.04M15.34 15l-2.46-2.46"/><path d="M22 9s-1.33-2-3.5-2C16.86 7 15 9 15 9s1.33 2 3.5 2S22 9 22 9z"/><path d="M15 2s-2 1.33-2 3.5S15 9 15 9s2-1.84 2-3.5C17 3.33 15 2 15 2z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-chl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-ponev" viewBox="0 0 24 24"><circle cx="9.5" cy="13" r="6.5"/><path d="M16 13h6.5"/><path d="M7 12.5a2.5 2.5 0 0 1 2.5-2.5"/></symbol>
+<symbol id="i-lonec" viewBox="0 0 24 24"><path d="M4 9h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M2 9h20M9 6h6M12 6V4"/></symbol>
+<symbol id="i-pecica" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="6.5" y="10" width="11" height="8" rx="1"/><path d="M7 6.5h.01M10.5 6.5h.01M14 6.5h3"/></symbol>
+<symbol id="i-zar" viewBox="0 0 24 24"><path d="M3.5 10h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 18l-2 4M16 18l2 4M9 6.5c0-1.2 1.2-1.3 1.2-2.5M14 6.5c0-1.2 1.2-1.3 1.2-2.5"/></symbol>
+<symbol id="i-piscanec" viewBox="0 0 24 24"><path d="M13.5 3.5a5.5 5.5 0 0 1 6 7.5c-1 2-3 2.5-4.5 2.5L11 17.5 7.5 14 11.5 10c0-1.5.2-3.8 2-6.5z"/><path d="M7.5 14L5 16.5"/><circle cx="4" cy="17.5" r="1.5"/><circle cx="6.5" cy="20" r="1.5"/></symbol>
+<symbol id="i-govedina" viewBox="0 0 24 24"><path d="M7 5.5c5-3 13.5-.5 13.5 6 0 5.5-5.5 8.5-11 7.5C4.5 18 2 14.5 3 10.5c.6-2.5 2-4 4-5z"/><circle cx="9.5" cy="11.5" r="2.2"/></symbol>
+<symbol id="i-svinjina" viewBox="0 0 24 24"><ellipse cx="11" cy="13" rx="8" ry="6"/><path d="M19 11.5h2.5v3.5H19M6.5 8L5.5 4.5 9 7M8 19v2.5M14 19v2.5"/><path d="M7.5 12h.01"/></symbol>
+<symbol id="i-riba" viewBox="0 0 24 24"><path d="M2.5 12c4-6.5 11.5-6.5 15.5 0-4 6.5-11.5 6.5-15.5 0z"/><path d="M18 12l4-3.5v7z"/><path d="M7.5 11h.01"/></symbol>
+<symbol id="i-vege" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8.5-8.5"/></symbol>
+<symbol id="i-juha" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-1.2 1.2-1.3 1.2-2.5M12 7.5c0-1.2 1.2-1.3 1.2-2.5M16 7.5c0-1.2 1.2-1.3 1.2-2.5"/></symbol>
+<symbol id="f-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M7 11c0-2 2-4 5-4s5 2 5 4"/></symbol>
+<symbol id="f-juha" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-1.2 1.2-1.3 1.2-2.5M12 7.5c0-1.2 1.2-1.3 1.2-2.5M16 7.5c0-1.2 1.2-1.3 1.2-2.5"/></symbol>
+<symbol id="f-hladno" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M9.5 3.5L12 5l2.5-1.5M9.5 20.5L12 19l2.5 1.5"/></symbol>
+<symbol id="f-testenine" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M7 12c1-3 3-3 4-1s3 2 4-1M14 3l-3 9M18 4l-4 8"/></symbol>
+<symbol id="f-wrap" viewBox="0 0 24 24"><path d="M5 19L17 7a3.5 3.5 0 0 1 5 5L10 24"/><path d="M5 19l-2-2L15 5a3.5 3.5 0 0 1 5 0"/></symbol>
+<symbol id="f-rezanci" viewBox="0 0 24 24"><path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M14 2l-4 11M20 3l-7 10M7 13c0-1.5 1-2.5 2-2.5"/></symbol>
+<symbol id="f-pecica" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="6.5" y="10" width="11" height="8" rx="1"/><path d="M7 6.5h.01M10.5 6.5h.01M14 6.5h3"/></symbol>
+</defs></svg>
+
+<header>
+ <div class="wrap hd"><div><h1>Moja kuharska knjiga</h1><div class="sync" id="sync"></div></div><button class="thm" id="thm" data-thm="1" aria-label="Svetla ali temna tema"></button></div>
+ <div class="wrap"><nav class="top" id="navt">
+  <button data-v="domov"><svg class="i"><use href="#i-home"/></svg>Domov</button><button data-v="plan"><svg class="i"><use href="#i-plan"/></svg>Moj plan</button><button data-v="nakup"><svg class="i"><use href="#i-cart"/></svg>Nakup</button><button data-v="recepti"><svg class="i"><use href="#i-book"/></svg>Recepti</button>
+ </nav></div>
+</header>
+<main class="wrap" id="main"></main>
+<nav class="bot" id="navb">
+ <button data-v="domov"><svg class="i"><use href="#i-home"/></svg>Domov</button><button data-v="plan"><svg class="i"><use href="#i-plan"/></svg>Moj plan</button><button data-v="nakup"><svg class="i"><use href="#i-cart"/></svg>Nakup</button><button data-v="recepti"><svg class="i"><use href="#i-book"/></svg>Recepti</button>
+</nav>
+<div class="ov" id="ov" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+let R=[{"id":"cashew","n":"Cashew chicken z rižem","type":"prep","c":"#c98a2e","min":35,"keep":"4 dni v hladilniku · zamrzne do 2 meseca","tip":"Riž in piščanca pakiraj skupaj. Pogrej 2 min v mikrovalovki z žlico vode.","ing":[["piščančje prsi",200,"g","m"],["brokoli",100,"g","z"],["rdeča paprika",0.5,"kos","z"],["čebula",0.33,"kos","z"],["česen",1,"strok","z"],["ingver",5,"g","z"],["indijski oreščki",30,"g","s"],["riž basmati",75,"g","t"],["sojina omaka",2,"žlica","k"],["hoisin omaka",1,"žlica","k"],["rižev kis",1,"žlička","k"],["sezamovo olje",1,"žlička","k"],["med",1,"žlička","s"],["koruzni škrob",1,"žlička","s"]],"st":[["Riž speri in skuhaj v multicookerju: riž in voda 1 : 1, program Pressure 5 min, nato 10 min naravnega sproščanja.",15],["Piščanca nareži na kocke 2 cm in ga povaljaj v polovici koruznega škroba s ščepcem soli.",0],["Zmešaj omako: sojina omaka, hoisin, med, rižev kis, preostanek škroba in 3 žlice vode.",0],["Indijske oreščke suho popraži v veliki ponvi, da porjavijo, in jih odstavi.",3],["V isti ponvi segrej sezamovo olje in na močnem ognju peci piščanca, da je zlat in pečen.",7],["Dodaj čebulo, papriko, brokoli, česen in nariban ingver ter praži, da je zelenjava še hrustljava.",4],["Prilij omako in kuhaj, da se zgosti in oplašči piščanca. Primešaj oreščke.",2],["Razdeli riž in piščanca v posode, ohladi in v 1 uri postavi v hladilnik.",0]],"p":64,"k":840,"cat":"piscanec","t":1,"f":"bowl","mt":["ponev","lonec"],"dt":{},"db":["riž basmati","rižev kis"]},{"id":"bake","n":"Pepperoni pizza pasta bake","type":"prep","c":"#d8452b","min":40,"keep":"4 dni v hladilniku · zamrzne do 3 mesece","tip":"Razreži na porcije v pekaču, še preden se ohladi.","ing":[["mleto goveje meso",125,"g","m"],["goveja pikantna salama",35,"g","m"],["čebula",0.25,"kos","z"],["česen",1,"strok","z"],["penne",80,"g","t"],["pasirani paradižnik",200,"g","k"],["mozzarella light",60,"g","l"],["parmezan",15,"g","l"],["origano",0.5,"žlička","s"]],"st":[["Pečico segrej na 200 °C.",0],["Testenine kuhaj v slani vodi 2 minuti manj, kot piše na embalaži, in jih odcedi.",8],["V ponvi prepraži sesekljano čebulo in mleto meso, da meso razpade in porjavi.",6],["Dodaj česen, pasirani paradižnik, origano, sol in poper ter kuhaj, da se omaka malo zgosti.",5],["Primešaj testenine in polovico salame ter vse stresi v pekač.",0],["Po vrhu potrosi natrgano mozzarello, parmezan in preostalo salamo.",0],["Peci, da je sir zlat in mehurčkast.",15],["Razreži na porcije in ohlajeno pakiraj v posode.",0]],"p":55,"k":890,"cat":"govedina","t":1,"f":"testenine","mt":["ponev","lonec","pecica"],"dt":{"keto":"adapt","carn":"adapt"},"db":["penne"]},{"id":"marry","n":"Marry me chicken soup (brez testenin)","type":"prep","c":"#e07a3a","min":30,"keep":"4 dni v hladilniku · zamrzne do 2 meseca","tip":"Pogrevaj počasi in vmes premešaj, da se smetana ne loči.","ing":[["piščančje prsi",150,"g","m"],["čebula",0.25,"kos","z"],["česen",1,"strok","z"],["mlada špinača",30,"g","z"],["sušen paradižnik v olju",25,"g","k"],["beli fižol (konzerva)",80,"g","k"],["piščančja jušna osnova",300,"ml","k"],["kuhinjska smetana light",60,"ml","l"],["parmezan",15,"g","l"],["italijanske začimbe",0.5,"žlička","s"],["dimljena paprika",0.25,"žlička","s"]],"st":[["V multicookerju na programu Sauté z žlico olja iz kozarca paradižnika prepraži čebulo.",3],["Dodaj česen, narezan sušen paradižnik, italijanske začimbe in dimljeno papriko ter praži še minuto.",1],["Dodaj cele piščančje prsi in jušno osnovo. Zapri, kuhaj na Pressure 10 min in tlak sprosti ročno.",10],["Piščanca vzemi ven in ga z dvema vilicama natrgaj.",0],["Na Sauté dodaj odcejen fižol, smetano in nariban parmezan. Ko zavre, vrni piščanca.",3],["Primešaj špinačo, da oveni, in začini s soljo in poprom.",1],["Ohladi in razdeli v posode s tesnim pokrovom.",0]],"p":50,"k":460,"cat":"juha","t":1,"f":"juha","mt":["lonec"],"dt":{"fit":"ok"},"db":[]},{"id":"korean","n":"Korean chicken crunch bowl","type":"prep","c":"#c2352b","min":40,"keep":"4 dni v hladilniku · crunch in omako nosi posebej","tip":"Pogrej samo riž in piščanca. Zelenjavo in crunch dodaj šele pred jedjo.","ing":[["piščančja bedra brez kosti",180,"g","m"],["korenje",0.5,"kos","z"],["kumara",0.33,"kos","z"],["rdeče zelje",50,"g","z"],["spomladanska čebula",0.25,"šopek","z"],["česen",1,"strok","z"],["riž basmati",75,"g","t"],["gochujang",1,"žlica","k"],["sojina omaka",1,"žlica","k"],["sriracha",1,"žlička","k"],["light majoneza",1,"žlica","l"],["med",1,"žlička","s"],["praženi arašidi",15,"g","s"],["sezam",1,"žlička","s"]],"st":[["Pečico segrej na 220 °C. Zmešaj gochujang, sojino omako, med in nariban česen.",0],["Piščančja bedra premaži s polovico marinade in jih položi na pekač s papirjem.",0],["Peci, nato premaži s preostalo marinado in peci še 5 min, da se karamelizira.",20],["Medtem v multicookerju skuhaj riž (1 : 1, Pressure 5 min, 10 min naravnega sproščanja).",15],["Korenje nareži na rezance, kumaro na kocke, zelje na tanke trakove, spomladansko čebulo na kolobarje.",0],["Za crunch zdrobi arašide in jih zmešaj s sezamom. Majonezo zmešaj s sriracho.",0],["Piščanca nareži na trakove. V posodo daj riž in piščanca, zelenjavo v drug prekat, crunch in omako v posodico.",0]],"p":50,"k":810,"cat":"piscanec","t":1,"f":"bowl","mt":["lonec","pecica"],"dt":{"keto":"adapt"},"db":["riž basmati"]},{"id":"minestrone","n":"Minestrone","type":"prep","c":"#6a9a3a","min":30,"keep":"5 dni v hladilniku · zamrzne do 3 mesece","tip":"Testenine napijejo juho, ob pogrevanju dolij malo vode. Za več beljakovin dodaj 100 g piščančje klobase na porcijo.","ing":[["čebula",0.25,"kos","z"],["korenje",0.5,"kos","z"],["zelena (steblo)",0.5,"kos","z"],["bučka",0.33,"kos","z"],["česen",1,"strok","z"],["mlada špinača",20,"g","z"],["pelati (konzerva)",100,"g","k"],["beli fižol (konzerva)",80,"g","k"],["zelenjavna jušna osnova",300,"ml","k"],["ditalini (male testenine)",30,"g","t"],["parmezan",15,"g","l"],["italijanske začimbe",0.5,"žlička","s"]],"st":[["Čebulo, korenje, zeleno in bučko nareži na kocke 1 cm.",0],["V multicookerju na Sauté z žlico olivnega olja prepraži čebulo, korenje in zeleno.",4],["Dodaj česen, bučko, pelate, odcejen fižol, začimbe in osnovo. Zapri, kuhaj na Pressure 5 min in tlak sprosti ročno.",5],["Na Sauté dodaj testenine in kuhaj, da so al dente.",7],["Primešaj špinačo, začini in razdeli v posode. Parmezan nosi posebej.",0]],"p":20,"k":410,"cat":"juha","t":1,"f":"juha","mt":["lonec"],"dt":{},"db":["ditalini (male testenine)"]},{"id":"buffalo","n":"Buffalo chicken taco kit","type":"prep","c":"#e8892b","min":30,"keep":"4 dni v hladilniku · sestavi tik pred jedjo","tip":"V službi pogrej piščanca in ga s slawom in dipom zloži v tortilje.","ing":[["piščančje prsi",180,"g","m"],["rdeče zelje",50,"g","z"],["korenje",0.5,"kos","z"],["limona",0.25,"kos","z"],["mini tortilje",2,"kos","t"],["buffalo omaka (npr. Frank's)",2,"žlica","k"],["maslo",5,"g","l"],["grški jogurt",40,"g","l"],["feta",15,"g","l"],["česen v prahu",0.5,"žlička","s"]],"st":[["Piščanca daj v multicooker s polovico buffalo omake, česnom v prahu in 100 ml vode. Pressure 10 min, tlak sprosti ročno.",10],["Piščanca natrgaj, odlij večino tekočine ter primešaj maslo in preostalo buffalo omako.",0],["Za slaw na tanko nareži zelje, naribaj korenje in začini z limoninim sokom in soljo.",0],["Za dip zmešaj grški jogurt z nadrobljeno feto in ščepcem popra.",0],["Pakiraj ločeno: piščanec, slaw, dip. Tortilje ostanejo v vrečki.",0]],"p":54,"k":550,"cat":"piscanec","t":1,"f":"bowl","mt":["lonec"],"dt":{"keto":"adapt","fit":"ok"},"db":["mini tortilje"]},{"id":"carbonara","n":"Carbonara","type":"vikend","c":"#d9a52f","min":20,"keep":"Pojej takoj","tip":"Omake ne kuhaj na ognju, jajca zgosti samo toplota testenin.","ing":[["guanciale ali pancetta",50,"g","m"],["špageti",100,"g","t"],["jajca",1.34,"kos","l"],["pecorino romano",30,"g","l"],["črni poper",0.5,"žlička","s"]],"st":[["Zavri velik lonec vode in jo zmerno osoli, ker sta guanciale in pecorino slana.",0],["Guanciale nareži na trakove in ga počasi praži na srednjem ognju brez olja, da je hrustljav.",8],["Medtem skuhaj špagete al dente.",9],["V skledi zmešaj rumenjake (1 na osebo), eno celo jajce, nariban pecorino in veliko sveže mletega popra.",0],["Ponev z guancialom odstavi z ognja. Vanjo stresi odcejene špagete in 2–3 žlice vode od kuhanja.",0],["Prilij jajčno mešanico in hitro mešaj, da nastane kremasta omaka. Po potrebi dolij še malo vode.",1],["Takoj postrezi s pecorinom in poprom.",0]],"p":37,"k":860,"cat":"svinjina","t":1,"mt":["lonec"],"dt":{"keto":"adapt","carn":"adapt"},"db":["špageti"]},{"id":"amatriciana","n":"Amatriciana","type":"vikend","c":"#b8322a","min":30,"keep":"Pojej takoj","tip":"Če imaš rad bolj pekoče, dodaj več kosmičev čilija.","ing":[["guanciale ali pancetta",40,"g","m"],["bucatini ali špageti",100,"g","t"],["pelati (konzerva)",130,"g","k"],["belo vino",20,"ml","k"],["pecorino romano",25,"g","l"],["kosmiči čilija",0.25,"žlička","s"]],"st":[["Guanciale nareži na trakove in ga v ponvi počasi praži, da spusti maščobo in je rahlo hrustljav.",7],["Dodaj čili in prilij vino, da izpari.",1],["Dodaj pretlačene pelate in kuhaj na nizkem ognju, da se omaka zgosti.",12],["Medtem skuhaj testenine al dente.",10],["Testenine prestavi v omako z malo vode od kuhanja in mešaj minuto.",1],["Postrezi s pecorinom.",0]],"p":28,"k":790,"cat":"svinjina","t":1,"mt":["ponev","lonec"],"dt":{"keto":"adapt"},"db":["bucatini ali špageti"]},{"id":"tostadas","n":"BBQ chicken tostadas","type":"vikend","c":"#8a4a2b","min":35,"keep":"Piščanec 4 dni v hladilniku · tostade sveže","tip":"Ostanek piščanca je odličen za malico v wrapu.","ing":[["piščančja bedra brez kosti",150,"g","m"],["rdeča čebula",0.25,"kos","z"],["rdeče zelje",50,"g","z"],["češnjev paradižnik",51,"g","z"],["limona",0.25,"kos","z"],["svež koriander",0.15,"šopek","z"],["koruzne tortilje",2,"kos","t"],["naribani sir (gauda ali cheddar)",25,"g","l"],["BBQ omaka",2,"žlica","k"],["dimljena paprika",0.25,"žlička","s"]],"st":[["Piščanca z dimljeno papriko, polovico BBQ omake in 100 ml vode daj v multicooker. Pressure 10 min, tlak sprosti ročno.",10],["Pečico segrej na 200 °C. Tortilje rahlo naolji in jih na rešetki zapeci, da so hrustljave.",7],["Piščanca natrgaj in ga premešaj s preostalo BBQ omako.",0],["Nareži zelje in rdečo čebulo ter ju začini z limoninim sokom in soljo.",0],["Na tostade daj piščanca in sir ter jih vrni v pečico, da se sir stali.",3],["Obloži s slawom, češnjevim paradižnikom in koriandrom.",0]],"p":41,"k":550,"cat":"piscanec","t":1,"cu":"mehiska","mt":["lonec","pecica"],"dt":{"fit":"ok"},"db":["koruzne tortilje"]},{"id":"tuna","n":"Spicy tuna melt wrap","type":"vikend","c":"#4f7d9b","min":15,"keep":"Pojej takoj","tip":"Hiter obrok za večer, ko se ne da kuhati.","ing":[["rdeča čebula",0.15,"kos","z"],["tuna v lastnem soku",120,"g","k"],["kisle kumarice",20,"g","k"],["sriracha",1,"žlička","k"],["polnozrnate tortilje",1,"kos","t"],["naribani sir (gauda ali cheddar)",30,"g","l"],["grški jogurt",20,"g","l"]],"st":[["Tuno odcedi in jo zmešaj z jogurtom, sriracho, drobno sesekljano čebulo in kumaricami.",0],["Na sredino tortilje potresi polovico sira, dodaj nadev in preostali sir.",0],["Tortiljo zvij kot burrito.",0],["Peci v suhi ponvi s spojem navzdol, nato obrni, da je hrustljava in sir stopljen.",4],["Prereži na pol in postrezi.",0]],"p":45,"k":460,"cat":"riba","t":1,"mt":["ponev"],"dt":{"keto":"adapt","carn":"adapt","fit":"ok"},"db":["polnozrnate tortilje"]}];
+let B=Object.fromEntries(R.map(r=>[r.id,r]));
+let IMG={};
+const HP=50;
+const CATS={piscanec:'Piščanec',govedina:'Govedina',svinjina:'Svinjina',riba:'Ribe',vege:'Brez mesa',juha:'Juhe in enolončnice'};
+const AISLE={m:'Meso in ribe',s:'Začimbe in shramba',k:'Konzerve in omake',t:'Testenine, riž in kruh',l:'Mlečni izdelki in jajca',z:'Zelenjava in sadje'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const FORMS={bowl:'Bowl z rižem',juha:'Čorba ali enolončnica',hladno:'Hladna solata',testenine:'Testenine',wrap:'Wrap ali burrito',rezanci:'Rezanci',pecica:'Iz pečice'};
+const CU={kitajska:'Kitajska',mehiska:'Mehiška'};
+const MT={ponev:'Ponev',lonec:'Lonec',pecica:'Pečica',zar:'Žar (poleti)'};
+const SUMMER=(()=>{const m=new Date().getMonth();return m>=4&&m<=8})();
+const okSeason=r=>SUMMER||!(r.mt||[]).includes('zar');
+const SLOTS=[{k:'mo',day:'Ponedeljek',d:'Pon',cook:'n',f:'bowl',s:2,prep:1},{k:'tu',day:'Torek',d:'Tor',cook:'n',f:'juha',s:2,prep:1},{k:'we',day:'Sreda',d:'Sre',cook:'n',f:'hladno',s:2,prep:1},{k:'th',day:'Četrtek',d:'Čet',cook:'s',f:'testenine',s:2,prep:1},{k:'fr',day:'Petek',d:'Pet',cook:'s',f:'bowl',s:2,prep:1},{k:'sl',day:'Sobota',d:'Sob',sub:'kosilo',s:3},{k:'sd',day:'Sobota',d:'Sob',sub:'večerja',s:3},{k:'nl',day:'Nedelja',d:'Ned',sub:'kosilo',s:3},{k:'nd',day:'Nedelja',d:'Ned',sub:'večerja',s:3}];
+const PREP=SLOTS.filter(x=>x.prep),WKND=SLOTS.filter(x=>!x.prep);
+const HPORDER=['mo','fr','th','we','tu'];
+const DEF={mo:'cashew',tu:'marry',we:'greek-pasta-salad',th:'bake',fr:'korean',sl:'carbonara',sd:'tostadas',nl:'amatriciana',nd:'tuna'};
+const weekPlan=()=>Object.fromEntries(SLOTS.map(x=>[x.k,{r:DEF[x.k],s:x.s}]));
+const defForms=()=>Object.fromEntries(PREP.map(x=>[x.k,x.f]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const isHP=r=>r&&r.p>=HP;
+
+let S={v:2,w:0,hp:3,mpv:3,src:'teden',sel:0,forms:defForms(),plan:weekPlan(),checked:{},extra:[],hidePantry:false,fav:R.map(r=>r.id),hist:[]};
+const MPD=[['Pon','Ponedeljek'],['Tor','Torek'],['Sre','Sreda'],['Čet','Četrtek'],['Pet','Petek'],['Sob','Sobota'],['Ned','Nedelja']];
+const mpl=()=>S.mp.filter(Boolean);
+const WK=i=>i>=7?1:0, DI=i=>i%7, isWE=i=>i%7>=5;
+const DNI=['nedelja','ponedeljek','torek','sreda','četrtek','petek','sobota'];
+const GROUPS0=[{k:'n',idx:[0,1,2],cook:'nedeljo',dow:0,lab:'Kuhaš v nedeljo'},{k:'s',idx:[3,4],cook:'sredo',dow:3,lab:'Kuhaš v sredo'},{k:'v',idx:[5,6],cook:'soboto in nedeljo',lab:'Vikend'}];
+const GROUPS=[0,1].flatMap(w=>GROUPS0.map(g=>({...g,w,id:g.k+w,idx:g.idx.map(i=>i+7*w)})));
+const day0=()=>{const t=new Date(Date.now());t.setHours(0,0,0,0);return t};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromIso=x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)};
+const monOf=d=>addD(d,-((d.getDay()+6)%7));
+const newP=start=>({start,mp:Array(14).fill(null),checkedP:{},ordered:false});
+const curP=()=>S.P[Math.min(S.sel||0,S.P.length-1)];
+function rollPlans(){const t=day0();if(!Array.isArray(S.P)||!S.P.length)S.P=[newP(isoD(monOf(t)))];
+ S.P.forEach(p=>{if(!Array.isArray(p.mp)||p.mp.length!==14){const o=(p.mp||[]).slice(0,14);p.mp=Array(14).fill(null);o.forEach((x,i)=>p.mp[i]=x||null)}if(!p.checkedP)p.checkedP={}});
+ S.P.sort((a,b)=>a.start<b.start?-1:1);
+ while(S.P.length>1&&fromIso(S.P[1].start)<=t){S.P.shift();S.sel=0}
+ if(addD(fromIso(S.P[0].start),13)<t){S.P=[newP(isoD(monOf(t)))];S.sel=0}
+ if(S.P.length<2)S.P.push(newP(isoD(addD(fromIso(S.P[0].start),14))));
+ S.P=S.P.slice(0,2);if(S.sel>1)S.sel=0}
+function planCtx(P){
+ P=P||curP();const t=day0(),dow=(t.getDay()+6)%7,start=fromIso(P.start);
+ const dates=Array.from({length:14},(_,i)=>addD(start,i));
+ const ss=[{id:'n0',d:addD(start,-1),idx:[0,1,2]},{id:'s0',d:addD(start,2),idx:[3,4]},{id:'n1',d:addD(start,6),idx:[7,8,9]},{id:'s1',d:addD(start,9),idx:[10,11]}];
+ const k=ss.findIndex(x=>x.d>=t),ns=k>=0?ss[k]:null;
+ const dd=ns?Math.round((ns.d-t)/864e5):0;
+ const when=!ns?'':dd===0?'danes':dd===1?'jutri':'v '+(ns.id[0]==='n'?'nedeljo':'sredo')+' '+dshort(ns.d);
+ const order=(k>=0?ss.slice(k).concat(ss.slice(0,k)):ss).flatMap(x=>x.idx);
+ return {dow,next:ns?ns.id[0]:'',nextId:ns?ns.id:'',dates,when,order,start};
+}
+const dshort=d=>d.getDate()+'. '+(d.getMonth()+1)+'.';
+
+let pickSlot=-1,pick=false,view='domov',filt='vse',cat='',form='',cu='',mt='',dd='',onlyFav=false,onlyHP=false,onlyTop=false,q='',ref=null,writing=false,again=false,tmr=null;
+function fix(){if(!S.used||typeof S.used!=='object')S.used={};
+ if(!Array.isArray(S.P)){const own=Object.getOwnPropertyDescriptor(S,'mp');const old=own&&'value' in own&&Array.isArray(own.value)?own.value:[];const p=newP(isoD(monOf(day0())));old.slice(0,14).forEach((x,i)=>p.mp[i]=x||null);if(own&&own.value===undefined){}p.checkedP=(Object.getOwnPropertyDescriptor(S,'checkedP')||{}).value||{};S.P=[p]}
+ rollPlans();
+ if(!S.srv2){S.P.forEach(P=>P.mp.forEach((p,i)=>{if(p&&!isWE(i)&&p.s===1)p.s=2}));if(S.plan)Object.entries(S.plan).forEach(([k,p])=>{const x=SLOTS.find(y=>y.k===k);if(x&&x.prep&&p&&p.s===1)p.s=2});S.srv2=1}
+ Object.defineProperty(S,'mp',{get(){return curP().mp},set(v){curP().mp=v},configurable:true,enumerable:false});
+ Object.defineProperty(S,'checkedP',{get(){return curP().checkedP},set(v){curP().checkedP=v},configurable:true,enumerable:false});
+ S.src='plan';if(S.save===undefined)S.save=true;if(!S.budget)S.budget=150;if(!S.srcv){S.src='plan';S.srcv=1}if(!Array.isArray(S.fav))S.fav=R.map(r=>r.id);if(!Array.isArray(S.hist))S.hist=[];if(!S.hp)S.hp=3;if(S.v!==2||!S.forms){S.v=2;S.forms=defForms();S.plan=weekPlan();S.checked={}}}
+try{const l=JSON.parse(localStorage.getItem('kuharica')||'null');if(l&&l.plan){if(l.P){delete l.mp;delete l.checkedP}S=Object.assign(S,l)}}catch(e){}
+fix();
+
+const GAP=35*864e5; /* jed se ponovi najprej po 5 tednih */
+const lastUsed=id=>(S.used&&S.used[id])||0;
+const fresh=r=>Date.now()-lastUsed(r.id)>GAP;
+function markUsed(ids){if(!S.used)S.used={};const t=Date.now();ids.forEach(id=>{if(id)S.used[id]=t})}
+const RT=id=>(S.rate||{})[id]||0;
+const starsHtml=(id,big)=>{const v=RT(id);return `<span class="stars${big?' big':''}" role="group" aria-label="Ocena">${[1,2,3,4,5].map(n=>`<button data-rate="${esc(id)}:${n}" aria-label="${n} od 5" aria-pressed="${n<=v}" class="${n<=v?'on':''}">${ic('star')}</button>`).join('')}</span>`};
+function pickOne(test,used){
+ const all0=R.filter(r=>test(r)&&okSeason(r)&&!used.has(r.id)),ok=all0.filter(r=>!RT(r.id)||RT(r.id)>2),all=ok.length?ok:all0,top=all.filter(r=>RT(r.id)>=4),f=all.filter(r=>S.fav.includes(r.id));
+ for(const pool of [top.filter(fresh),f.filter(fresh),all.filter(fresh)]){if(pool.length)return shuf(pool)[0].id}
+ if(all.length)return all.slice().sort((a,b)=>lastUsed(a.id)-lastUsed(b.id))[0].id;
+ const any=R.filter(r=>test(r));return any.length?any[0].id:null;
+}
+const testFor=(x,hp)=>x.prep?(r=>r.type==='prep'&&r.f===S.forms[x.k]&&(!hp||isHP(r))):(r=>r.type==='vikend');
+function pickWeek(){
+ const used=new Set(),plan={};let need=S.hp;
+ for(const k of HPORDER){const x=SLOTS.find(y=>y.k===k);if(need>0&&R.some(testFor(x,true))){const id=pickOne(testFor(x,true),used);if(id){plan[k]=id;used.add(id);need--;continue}}}
+ SLOTS.forEach(x=>{if(!plan[x.k]){const id=pickOne(testFor(x,false),used)||DEF[x.k];plan[x.k]=id;used.add(id)}});
+ return Object.fromEntries(SLOTS.map(x=>[x.k,{r:plan[x.k],s:(S.plan[x.k]&&S.plan[x.k].s)||x.s}]));
+}
+
+const frac=v=>{const w=Math.floor(v),f=v-w;const m=f<.13?'':f<.38?'¼':f<.63?'½':f<.88?'¾':'';const W=f>=.88?w+1:w;return (W?W:'')+(m?(W?' ':'')+m:'')||'0'};
+function fmt(q,u,buy){
+ if(u==='g'||u==='ml'){const r=q<30?5:q<300?10:50;return Math.max(r,Math.round(q/r)*r)+' '+u}
+ if(u==='kos'||u==='šopek'||u==='strok'){if(buy){const n=Math.ceil(q-.05);return n+' '+(u==='kos'?'kos':u==='strok'?(n===1?'strok':n<5?'stroki':'strokov'):(n===1?'šopek':'šopki'))}return frac(q)+' '+(u==='kos'?'kos':u)}
+ return frac(q)+' '+u;
+}
+const porc=n=>n===1?'porcija':n===2?'porciji':n<5?'porcije':'porcij';
+
+function save(){try{localStorage.setItem('kuharica',JSON.stringify(S))}catch(e){}if(!ref)return;clearTimeout(tmr);tmr=setTimeout(push,700)}
+async function push(){if(writing){again=true;return}writing=true;try{await ref.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Shranjeno v oblaku'}catch(e){$('sync').textContent='Shranjeno samo v tej napravi'}writing=false;if(again){again=false;push()}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+
+const ini=r=>esc(r.n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase());
+const photo=(r,badge)=>`<div class="ph" style="--c:${r.c}">${IMG[r.id]?`<img src="${esc(IMG[r.id])}" alt="" loading="lazy">`:`<span class="ini">${ini(r)}</span>`}${badge&&isHP(r)?`<span class="hp">${r.p} g beljakovin</span>`:''}</div>`;
+const metaLine=r=>`<div class="meta"><span>${ic('clock')}${r.min} min</span>${(r.mt||[]).map(m=>`<span title="${MT[m]}">${ic(m)}${MT[m].replace(' (poleti)','')}</span>`).join('')}<span class="${isHP(r)?'p':''}">${ic('bolt')}${r.p} g beljakovin</span><span>${r.k} kcal</span></div>`;
+
+function opts(sel,x){
+ const fav=r=>S.fav.includes(r.id),g=(l,a)=>a.length?`<optgroup label="${esc(l)}">${a.map(r=>`<option value="${esc(r.id)}"${r.id===sel?' selected':''}>${esc(r.n)}${isHP(r)?' · '+r.p+' g':''}</option>`).join('')}</optgroup>`:'';
+ if(x.prep){const f=S.forms[x.k],same=R.filter(r=>r.type==='prep'&&r.f===f);return g('Moja izbira · '+FORMS[f],same.filter(fav))+g('Ostali · '+FORMS[f],same.filter(r=>!fav(r)))+g('Drug meal prep',R.filter(r=>r.type==='prep'&&r.f!==f))+g('Vikend recepti',R.filter(r=>r.type==='vikend'))}
+ const vk=R.filter(r=>r.type==='vikend');return g('Moja izbira',vk.filter(fav))+g('Ostali vikend',vk.filter(r=>!fav(r)))+g('Meal prep recepti',R.filter(r=>r.type==='prep'));
+}
+function slotCard(x){
+ const p=S.plan[x.k],r=B[p.r]||R[0];
+ return `<article class="card">${photo(r,1)}<div class="bd">
+  <div class="when"><span>${x.prep?x.day+' · malica':x.day+' · '+x.sub}</span>${x.prep?`<select class="frm" id="frm-${x.k}" data-form="${x.k}" aria-label="Vrsta obroka za ${x.day}">${Object.entries(FORMS).map(([k,l])=>`<option value="${k}"${S.forms[x.k]===k?' selected':''}>${l}</option>`).join('')}</select>`:''}</div>
+  <h3>${esc(r.n)}</h3>${metaLine(r)}
+  <select id="sel-${x.k}" data-slot="${x.k}" aria-label="Recept za ${x.day} ${x.sub||'malica'}">${opts(p.r,x)}</select>
+ </div><div class="acts">
+  <button class="ib pri" data-open="${esc(r.id)}" data-s="${p.s}">Recept</button>
+  <button class="ib" data-cook="${esc(r.id)}" data-s="${p.s}" aria-label="Kuhaj po korakih">${ic('play')}</button>
+  <button class="ib" data-swap="${x.k}" aria-label="Zamenjaj recept">${ic('swap')}</button><span class="sp"></span>
+  <div class="step"><button data-dec="${x.k}" aria-label="Manj porcij">−</button><span>${x.prep?p.s+' '+porc(p.s):p.s+' osebe'}</span><button data-inc="${x.k}" aria-label="Več porcij">+</button></div>
+ </div></article>`;
+}
+function renderWeek(){
+ const P=S.plan,c=k=>B[P[k].r]||R[0],today=(new Date().getDay()+6)%7;
+ const tiles=[...PREP.map((x,i)=>[i,x.k,x.d+' · malica']),[5,'sl','Sob · kosilo'],[6,'nl','Ned · kosilo']];
+ const preps=PREP.map(x=>c(x.k)),nhp=preps.filter(isHP).length,avg=Math.round(preps.reduce((a,r)=>a+r.p,0)/preps.length);
+ return `<section class="sec"><div class="sh"><div><h2>Teden ${S.w+1}</h2><p class="lead">Vsak dan druga malica. Nedelja: kosilo za tri, nato tri malice. Sreda: dve malici.</p></div>
+  <div class="row"><span class="lead" style="margin:0">Proteinske malice:</span><div class="seg" role="group" aria-label="Proteinske malice na teden">${[2,3].map(n=>`<button data-hp="${n}" aria-pressed="${S.hp===n}">${n} na teden</button>`).join('')}</div></div></div>
+  <div class="week">${tiles.map(([i,k,l])=>{const r=c(k);return `<button class="day${i===today?' today':''}" data-open="${esc(r.id)}" data-s="${P[k].s}">${photo(r,1)}<div class="tx"><b>${l}</b><span class="nm">${esc(r.n)}</span></div></button>`}).join('')}</div>
+  <div class="summary"><span class="pill ${nhp>=S.hp?'ok':'hp'}">${ic('bolt')}${nhp} od 5 malic z ${HP}+ g beljakovin</span><span class="pill">Povprečno ${avg} g beljakovin na malico</span></div></section>
+ <section class="sec"><div class="sess"><div><b>Nedelja po kosilu · kuhanje za pon–sre</b><div class="lead">${PREP.filter(x=>x.cook==='n').map(x=>esc(c(x.k).n)).join(' · ')}</div></div><button class="btn tom" data-session="n">${ic('play')}Začni kuhanje</button></div>
+  <div class="grid">${PREP.filter(x=>x.cook==='n').map(slotCard).join('')}</div></section>
+ <section class="sec"><div class="sess"><div><b>Sreda zvečer · kuhanje za čet–pet</b><div class="lead">${PREP.filter(x=>x.cook==='s').map(x=>esc(c(x.k).n)).join(' · ')}</div></div><button class="btn tom" data-session="s">${ic('play')}Začni kuhanje</button></div>
+  <div class="grid">${PREP.filter(x=>x.cook==='s').map(slotCard).join('')}</div></section>
+ <section class="sec"><div class="sh"><div><h2>Vikend</h2><p class="lead">Kosila in večerje za tri osebe.</p></div></div><div class="grid">${WKND.map(slotCard).join('')}</div></section>
+ <section class="sec"><div class="row"><button class="btn" id="next">Naslednji teden</button><button class="btn ghost" id="toList">${ic('cart')}Nakupovalni listek</button></div>
+ <p class="lead" style="margin-top:10px">Nov teden izbere recepte iz tvoje izbire (${S.fav.length}), vsaj ${S.hp} malice z ${HP}+ g beljakovin, brez ponavljanja zadnjih tednov.</p></section>`;
+}
+
+const CK=()=>S.src==='plan'?S.checkedP:S.checked;
+const srcItems=()=>S.src==='plan'?planItems(curP()):SLOTS.map(x=>({r:B[S.plan[x.k].r],s:S.plan[x.k].s}));
+function shopping(){return shoppingOf(srcItems())}
+const planItems=P=>P.mp.map((p,i)=>p&&({r:B[p.r],s:p.s,w:WK(i)})).filter(Boolean);
+function planCost(P){return shoppingOf(planItems(P)).filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0)}
+function shoppingOf(L){const m={};L.forEach(p=>{const r=p.r;if(!r)return;r.ing.forEach(([n,q,u,a])=>{const k=n+'|'+u;(m[k]=m[k]||{k,n,u,a,q:0,from:new Set(),wk:0}).q+=q*p.s;m[k].from.add(r.n);m[k].wk|=(p.w?2:1)})});return Object.values(m)}
+function listDone(){const C=CK(),v=shopping().filter(i=>!S.hidePantry||i.a!=='s');const all=v.length+S.extra.length;return all>0&&v.every(i=>C[i.k])&&S.extra.every(e=>e.d)}
+let PR={},PRD='';
+const SPAR=q=>'https://online.spar.si/search?name='+encodeURIComponent(q);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+function cost(i){const x=PR[i.n];if(!x)return null;let need;
+ if(i.u==='žlička'||i.u==='žlica')return x.kg?x.p*.05:x.p;
+ if(i.u==='g'||i.u==='ml')need=x.u==='kos'?i.q/(x.w||100):i.q;
+ else if(i.u==='strok')need=x.u==='kos'?i.q/10:i.q*5;
+ else if(i.u==='šopek')need=x.u==='kos'?i.q:i.q*30;
+ else need=x.u==='kos'?i.q:i.q*(x.w||100);
+ if(x.kg)return Math.max(need/1000*x.p,.3);
+ return Math.max(1,Math.ceil(need/x.s-.05))*x.p}
+
+/* 2 plana, opomnik za naročilo */
+const prange=P=>{const st=fromIso(P.start);return dshort(st)+' – '+dshort(addD(st,13))};
+function planTabs(){return `<div class="ptabs">${S.P.map((P,i)=>{const n=P.mp.filter(Boolean).length;return `<button data-psel="${i}" aria-pressed="${curP()===P}"><b>${i===0?'Trenutni plan':'Naslednji plan'}</b><span>${prange(P)} · ${n}/14${P.ordered?' · ✓ naročeno':''}</span></button>`}).join('')}</div>`}
+function remindInfo(){const t=day0();const P=S.P.find(P=>!P.ordered&&fromIso(P.start)>t);if(!P)return null;const st=fromIso(P.start),orderBy=addD(st,-4);if(t<addD(st,-5))return null;return {P,i:S.P.indexOf(P),n:P.mp.filter(Boolean).length,cook:addD(st,-1),orderBy,late:t>orderBy}}
+const DNA=['nedeljo','ponedeljek','torek','sredo','četrtek','petek','soboto'];const DN=d=>DNA[d.getDay()]+' '+dshort(d);const DG=['nedelje','ponedeljka','torka','srede','četrtka','petka','sobote'];const DD=d=>DG[d.getDay()]+' '+dshort(d);
+
+function remindHtml(){const x=remindInfo();if(!x)return '';
+ if(!x.n)return `<div class="remind"><div class="rtx"><span class="rbadge">${ic('cal')}Plan še ni narejen</span><b>Pripravi plan za ${prange(x.P)}</b><span>Prvo kuhanje: ${DNI[x.cook.getDay()]} ${dshort(x.cook)} · sestavine naroči do ${DD(x.orderBy)} Če plana ne narediš sam, ga app sestavi v ${DN(x.orderBy)}</span></div><div class="rimg" aria-hidden="true"></div><div class="rbt"><button class="btn tom" data-rgen="${x.i}">${ic('swap')}Zgeneriraj plan</button><button class="btn ghost" data-psel="${x.i}" data-go="plan">Izberi sam</button></div></div>`;
+ const c=planCost(x.P);
+ return `<div class="remind on"><div class="rtx"><button class="rbadge clk" data-rord="${x.i}" title="Označi, da si sestavine že naročil">${ic('check')}Označi kot naročeno</button><b>${x.late?'Zadnji čas za naročilo!':'Čas je za naročilo'}</b><span>Plan ${prange(x.P)} · ~${eur(c)} v Spar Online · ${x.late?'naroči čim prej':'naroči do '+DD(x.orderBy)} · prevzem pred kuhanjem v ${DN(x.cook)}</span><small>Košarico ti lahko napolni Claude: v klepetu napiši »napolni Spar košarico«.</small></div><div class="rimg" aria-hidden="true"></div><div class="rbt"><button class="btn tom" data-psel="${x.i}" data-go="nakup">${ic('cart')}Nakupovalni seznam</button></div></div>`}
+function autoGen(){const x=remindInfo();if(!x||x.n||day0()<x.orderBy)return;const keep=S.sel;S.sel=x.i;S.mp=genPlan(true);markUsed(mpl().map(p=>p.r));x.P.auto=1;S.sel=keep;save();setTimeout(()=>toast('Plan za '+prange(x.P)+' je sestavljen. Čas je za naročilo.'),600)}
+function packN(i){const x=PR[i.n];if(!x)return 0;if(i.u==='žlička'||i.u==='žlica')return 1;let need;if(i.u==='g'||i.u==='ml')need=x.u==='kos'?i.q/(x.w||100):i.q;else if(i.u==='strok')need=x.u==='kos'?i.q/10:i.q*5;else if(i.u==='šopek')need=x.u==='kos'?i.q:i.q*30;else need=x.u==='kos'?i.q:i.q*(x.w||100);if(x.kg)return Math.max(1,Math.round(need/100)/10);return Math.max(1,Math.ceil(need/x.s-.05))}
+function cartHtml(items){const L=items.filter(i=>PR[i.n]&&(i.a!=='s'||!S.hidePantry)&&!CK()[i.k]);if(!L.length)return '';
+ return `<details class="cart"><summary>${ic('cart')}<b>Spar košarica</b><span>${L.length} izdelkov, ki jih še nimaš odkljukanih</span></summary><div class="cl">${L.map(i=>{const x=PR[i.n],n=packN(i);return `<a href="${SPAR(x.q)}" target="_blank" rel="noopener"><span class="n">${x.kg?n+' kg':n+'×'}</span><span>${esc(x.t)}</span><span class="p">~${eur(cost(i))}</span></a>`}).join('')}</div></details>`}
+function renderList(){
+ const C=CK(),items=shopping(),g={};items.forEach(i=>(g[i.a]=g[i.a]||[]).push(i));
+ const vis=items.filter(i=>!S.hidePantry||i.a!=='s'),all=vis.length+S.extra.length,done=vis.filter(i=>C[i.k]).length+S.extra.filter(e=>e.d).length;
+ const ok=all>0&&done===all;
+ let tot=0,rest=0,pan=0,miss=0;items.forEach(i=>{const c=cost(i);if(c==null){if(i.a!=='s')miss++;return}if(i.a==='s'){pan+=c;return}tot+=c;if(!C[i.k])rest+=c});
+ const est=Object.keys(PR).length&&items.length?`<div class="est"><div class="big"><b>~${eur(tot)}</b><span>ocena nakupa v Spar Online${S.src==='plan'?' · '+prange(curP()):''}</span></div>${S.src==='plan'?`<div class="sm"><b>~${eur(tot/2)}</b><span>na teden</span></div>`:''}<div class="sm"><b>${eur(rest)}</b><span>še za kupit</span></div>${S.hidePantry?'':`<div class="sm"><b>+${eur(pan)}</b><span>shramba, če zmanjka</span></div>`}<span class="sp"></span>${S.src==='plan'?`<button class="btn ${curP().ordered?'':'tom'}" data-rord="${S.P.indexOf(curP())}">${ic('check')}${curP().ordered?'Naročeno ✓':'Označi kot naročeno'}</button>`:''}<a class="btn ghost" href="https://online.spar.si/" target="_blank" rel="noopener">${ic('ext')}Spar Online</a><div class="note">Okvirno: cela pakiranja po cenah Spar Online (${esc(PRD)}), brez dostave in akcij.${miss?' Brez cene: '+miss+'.':''} Ikona ob sestavini odpre iskanje v Sparu.</div></div>`:'';
+ const srcTabs='';
+ if(S.src==='plan'&&!mpl().length)return `<section class="sec"><div class="sh"><div><h2>Nakupovalni listek</h2></div></div>${srcTabs}${planTabs()}<div class="empty"><b>Ta plan je prazen.</b><p class="lead">Izberi do 14 jedi (2 tedna) in tukaj dobiš listek z vsemi sestavinami.</p><button class="btn" data-v="plan">${ic('plan')}Odpri moj plan</button></div></section>`;
+ const grp=Object.keys(AISLE).filter(a=>g[a]&&!(S.hidePantry&&a==='s')).map(a=>`<div class="grp a-${a}${a==='s'?' pantry':''}"><h3><svg class="i" aria-hidden="true"><use href="#a-${a}"/></svg>${AISLE[a]}${a==='s'?' · preveri doma':''}</h3>${g[a].sort((x,y)=>x.n.localeCompare(y.n,'sl')).map(i=>`<div class="it${C[i.k]?' done':''}"><input type="checkbox" id="c-${esc(i.k)}" data-ck="${esc(i.k)}"${C[i.k]?' checked':''}><label for="c-${esc(i.k)}" title="${esc([...i.from].join(', '))}">${esc(i.n)}${S.src==='plan'&&i.a==='m'&&i.wk&2?(i.wk===2?' <em class="frz" title="Rabiš šele v 2. tednu – takoj zamrzni">❄ zamrzni</em>':' <em class="frz" title="Del rabiš v 2. tednu – ta del takoj zamrzni">❄ del zamrzni</em>'):''}</label><span class="q">${fmt(i.q,i.u,1)}</span><span class="pr">${(c=>c==null?'':'~'+eur(c))(cost(i))}</span><a class="so" href="${SPAR((PR[i.n]||{}).q||i.n)}" target="_blank" rel="noopener" title="${esc(PR[i.n]?'Spar: '+PR[i.n].t:'Poišči v Spar Online')}" aria-label="Poišči ${esc(i.n)} v Spar Online">${ic('ext')}</a></div>`).join('')}</div>`).join('');
+ const ex=S.extra.length?`<div class="grp"><h3>Dodano ročno</h3>${S.extra.map((e,i)=>`<div class="it${e.d?' done':''}"><input type="checkbox" id="e-${i}" data-ex="${i}"${e.d?' checked':''}><label for="e-${i}">${esc(e.t)}</label><button class="x" data-rm="${i}" aria-label="Odstrani">×</button></div>`).join('')}</div>`:'';
+ const lead=S.src==='plan'?`Moj plan za 2 tedna: ${mpl().length} ${mpl().length===1?'jed':'jedi'}. En nakup za 14 dni; meso za 2. teden takoj zamrzni.`:`Teden ${S.w+1}: 5 malic in 4 vikend obroki. Odkljukaj, kar že imaš ali si kupil.`;
+ return `<section class="sec"><div class="sh"><div><h2>Nakupovalni listek</h2><p class="lead">${lead}</p></div></div>${srcTabs}${S.src==='plan'?planTabs():''}
+ ${ok?`<div class="okbar">${ic('check')}<div><b>Vse sestavine so na voljo.</b><span>Lahko začneš kuhati.</span></div><button class="btn" data-session="${S.src==='plan'?'p':'n'}">${ic('play')}Začni kuhanje</button></div>`:''}
+ <div class="bar"><div class="prog${ok?' full':''}" aria-label="Napredek"><i style="width:${all?Math.round(done/all*100):0}%"></i></div><span class="pill${ok?' ok':''}">${done} / ${all}</span>
+ <button class="ib ghost" id="pantry">${S.hidePantry?'Pokaži shrambo':'Skrij shrambo'}</button><button class="ib ghost" id="pdf">${ic('pdf')}PDF</button><button class="ib ghost" id="copy">${ic('copy')}Kopiraj</button><button class="ib ghost" id="uncheck">Počisti</button></div>
+ ${est}${cartHtml(items)}
+ <form class="add" id="addf"><input id="addi" placeholder="Dodaj izdelek, npr. kava, jogurti" aria-label="Dodaj izdelek"><button class="btn">Dodaj</button></form>
+ <div class="list">${grp}${ex}</div></section>`;
+}
+
+const MPK=['mo','tu','we','th','fr','sl','nl'];
+const costL=L=>shoppingOf(L).filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0);
+const baseItems=base=>base.map((p,j)=>p&&p.r&&B[p.r]&&{r:B[p.r],s:p.s,w:WK(j)}).filter(Boolean);
+const smartOn=()=>S.save!==false&&Object.keys(PR).length>0;
+function poolFor(test,used){const a0=R.filter(r=>test(r)&&okSeason(r)&&!used.has(r.id)),ok=a0.filter(r=>!RT(r.id)||RT(r.id)>2);return (ok.length?ok:a0).filter(fresh)}
+function pickSmart(test,used,base,i){if(!smartOn())return pickOne(test,used);const pool=poolFor(test,used);if(!pool.length)return pickOne(test,used);
+ const s=isWE(i)?3:2,cur=baseItems(base),c0=costL(cur);
+ const sc=pool.map(r=>({id:r.id,v:costL(cur.concat([{r,s,w:WK(i)}]))-c0-(RT(r.id)>=4?2:0)-(S.fav.includes(r.id)?.5:0)})).sort((a,b)=>a.v-b.v);
+ const top=sc.slice(0,3);return top[Math.floor(Math.random()*top.length)].id}
+function fitBudget(base){if(!smartOn()||!S.budget)return base;let tot=costL(baseItems(base));
+ const fixed=new Set(base.filter(Boolean).map(p=>p.r));S.P.forEach(P=>{if(P!==curP())P.mp.forEach(p=>p&&p.r&&fixed.add(p.r))});
+ for(let it=0;it<20&&tot>S.budget;it++){let best=null;
+  base.forEach((p,i)=>{if(!p||!p.r||p.lock)return;const x=SLOTS.find(y=>y.k===MPK[DI(i)]);const hp=isHP(B[p.r])&&!isWE(i);const used=new Set([...fixed].filter(id=>id!==p.r));
+   const pool=poolFor(testFor(x,hp),used).sort((a,b)=>costL([{r:a,s:p.s}])-costL([{r:b,s:p.s}])).slice(0,12);
+   pool.forEach(r=>{const nb=base.slice();nb[i]={r:r.id,s:p.s};const c=costL(baseItems(nb));if(c<tot-.5&&(!best||c<best.c))best={i,id:r.id,c,old:p.r}})});
+  if(!best)break;fixed.delete(best.old);fixed.add(best.id);base[best.i]={r:best.id,s:base[best.i].s};tot=best.c}
+ return base}
+function genPlan(all){
+ const base=all?Array(14).fill(null):S.mp.slice(),used=new Set(base.filter(Boolean).map(p=>p.r));S.P.forEach(P=>{if(P!==curP())P.mp.forEach(p=>p&&used.add(p.r))});
+ const keep=new Set(base.map((p,i)=>p?i:-1).filter(i=>i>=0));
+ for(const w of [0,1]){const o=7*w;
+  let need=S.hp-base.slice(o,o+5).filter(p=>p&&isHP(B[p.r])).length;
+  for(const k of HPORDER){const i=o+MPK.indexOf(k);if(need<=0)break;if(base[i])continue;const x=SLOTS.find(y=>y.k===k);const id=pickSmart(testFor(x,true),used,base,i);if(id){base[i]={r:id,s:2};used.add(id);need--}}
+  MPK.forEach((k,j)=>{const i=o+j;if(base[i])return;const x=SLOTS.find(y=>y.k===k);const id=pickSmart(testFor(x,false),used,base,i)||DEF[k];base[i]={r:id,s:j>=5?3:2};used.add(id)});
+ }
+ keep.forEach(i=>{if(base[i])base[i].lock=1});fitBudget(base);base.forEach(p=>{if(p)delete p.lock});
+ return base;
+}
+
+/* DOMOV */
+const DIETS={keto:{n:'Keto',d:'Malo ogljikovih hidratov. Pri receptih z oznako »prilagodi« izpusti prilogo (riž, testenine, tortiljo) in jo nadomesti s cvetačnim rižem ali več zelenjave.'},carn:{n:'Carnivore',d:'Samo živalska hrana: meso, ribe, jajca, sir. Pri receptih z oznako »prilagodi« poješ meso, jajca in sir brez priloge in zelenjave.'},fit:{n:'Fitnes',d:'Veliko beljakovin (vsaj 35 g) in največ 650 kcal na porcijo. Dobro za trening in karting.'}};
+const ROWS=[['testenine','Testenine'],['bowl','Bowli z rižem'],['juha','Juhe in čorbe'],['hladno','Hladne solate'],['wrap','Wrapi in burritoji'],['rezanci','Rezanci'],['pecica','Iz pečice'],['vikend','Vikend kosila in večerje']];
+const mini=(r,tag)=>`<button class="mini" data-open="${esc(r.id)}">${photo(r,1)}<span class="mn">${esc(r.n)}</span><span class="mm">${ic('clock')}${r.min} min · ${r.p} g${RT(r.id)?` · <b class="st">★${RT(r.id)}</b>`:''}${tag?` · <em>${tag}</em>`:''}</span></button>`;
+const hrow=(id,title,list,all,tag)=>!list.length?'':`<section class="hrow"><div class="hh"><h3>${title} <span>${list.length}</span></h3><div class="row">${all?`<button class="lnk" data-hall="${all}">Vsi recepti</button>`:''}<button class="arw" data-hs="${id}:-1" aria-label="Nazaj">${ic('chl')}</button><button class="arw" data-hs="${id}:1" aria-label="Naprej">${ic('chr')}</button></div></div><div class="scroller" id="hs-${id}">${list.map(r=>mini(r,tag&&tag(r))).join('')}</div></section>`;
+const rsort=L=>L.slice().sort((a,b)=>(RT(b.id)-RT(a.id))||((S.fav.includes(b.id)?1:0)-(S.fav.includes(a.id)?1:0))||a.n.localeCompare(b.n,'sl'));
+function todayHtml(){const P=S.P.find(P=>{const st=fromIso(P.start),t=day0();return t>=st&&t<=addD(st,13)});if(!P)return '';const i=Math.round((day0()-fromIso(P.start))/864e5),p=P.mp[i];const C=planCtx(P);
+ const r=p&&B[p.r];return `<div class="today">${r?`<button class="tcard" data-open="${esc(r.id)}" data-s="${p.s}">${photo(r)}<span><small>Danes na meniju</small><b>${esc(r.n)}</b></span></button>`:`<div class="tcard empty"><span><small>Danes na meniju</small><b>V planu ni jedi za danes</b></span></div>`}${C.when?`<button class="tnext" data-psel="${S.P.indexOf(P)}" data-go="plan">${ic('play')}<span><small>Naslednje kuhanje</small><b>${C.when}</b></span></button>`:''}</div>`}
+function renderHome(){
+ const dt=S.diet||'fit';
+ const rows=ROWS.map(([k,t])=>hrow(k,t,rsort(R.filter(r=>k==='vikend'?r.type==='vikend':r.f===k)),k)).join('');
+ const nw=R.filter(r=>r.nw).sort((a,b)=>(b.nw||'').localeCompare(a.nw||''));
+ const dl=R.filter(r=>r.dt&&r.dt[dt]).sort((a,b)=>((a.dt[dt]==='ok'?0:1)-(b.dt[dt]==='ok'?0:1))||(RT(b.id)-RT(a.id))||(b.p-a.p));
+ return `<section class="sec"><h2>Kaj bova kuhala?</h2><p class="lead">${R.length} receptov po kategorijah. Povleci levo in desno, klik odpre recept.</p>${todayHtml()}
+ ${rows}
+ <div class="cta"><div class="ctx"><span class="rbadge">${ic('plan')}Meal prep</span><h3>Sestavi svoj 2-tedenski meal prep plan</h3><p>Izberi jedi sam ali pusti, da jih sestavi app: 2–3 proteinske malice na teden, brez ponavljanja, v varčnem načinu pod tvojo mejo stroškov.</p></div><div class="rimg cimg" aria-hidden="true"></div><div class="rbt"><button class="btn tom" data-v="plan">${ic('plan')}Na plan</button></div></div>
+ ${hrow('novi',`Novi recepti`,nw,'',()=> 'novo')}
+ <p class="lead" style="margin-top:-6px">Ko dobiš idejo za novo jed, mi jo napiši v klepet, pa jo dodam sem.</p>
+ </section>`}
+function dietNotes(r){if(!r.dt)return '';const L=Object.entries(r.dt);if(!L.length)return '';const base=(r.db||[]).join(', ');
+ return `<div class="dnote"><b>Diete</b>${L.map(([k,v])=>`<div><span class="tag">${DIETS[k].n}${v==='ok'?' · primerno':' · prilagodi'}</span> ${k==='fit'?`${r.p} g beljakovin, ${r.k} kcal na porcijo.`:k==='keto'?(v==='ok'?'Brez ogljikovih prilog.':`Izpusti ${esc(base)}; nadomesti s cvetačnim rižem ali več zelenjave.`):(v==='ok'?'Večinoma živalska hrana.':`Poješ samo meso, jajca in sir, brez ${esc(base)} in zelenjave.`)}</div>`).join('')}</div>`}
+function renderPlan(){
+ const L=mpl(),n=L.length,tp=L.reduce((a,p)=>a+((B[p.r]||{}).p||0),0);
+ const C=planCtx();const slot=i=>{const p=S.mp[i],lab=MPD[DI(i)],dt=dshort(C.dates[i]);if(!p)return `<div class="slot0"><button class="sa" data-pick="${i}">${ic('plus')}<b>${lab[1]}</b><span>${dt} · dodaj recept</span></button><button class="own" data-auto="${i}">${ic('swap')}Zgeneriraj sam</button></div>`;
+  if(p.own!==undefined)return `<article class="card pc ownc"><div class="ownp">${ic('pen')}</div><div class="bd"><div class="when"><span>${lab[0]} ${dt}</span><button class="x" data-mprm="${i}" aria-label="Odstrani iz plana">×</button></div><h3>Naredim sam</h3><input class="owni" data-ownname="${i}" value="${esc(p.own)}" placeholder="Kaj boš skuhal? (neobvezno)" aria-label="Ime jedi"><p class="lead" style="margin:6px 0 0;font-size:13px">Brez recepta, ne gre na nakupovalni seznam.</p></div></article>`;
+  const r=B[p.r]||R[0];
+  return `<article class="card pc">${photo(r,1)}<div class="bd"><div class="when"><span>${lab[0]} ${dt}</span><span class="wa"><button class="x sw" data-auto="${i}" aria-label="Zamenjaj z drugim receptom" title="Zamenjaj z drugim receptom">${ic('swap')}</button><button class="x" data-mprm="${i}" aria-label="Odstrani iz plana">×</button></span></div><h3>${esc(r.n)}</h3><div class="meta"><span>${ic('clock')}${r.min} min</span><span class="${isHP(r)?'p':''}">${ic('bolt')}${r.p} g</span></div></div><div class="acts"><button class="ib pri" data-open="${esc(r.id)}" data-s="${p.s}" aria-label="Recept" title="Recept">${ic('book')}</button><span class="sp"></span><div class="step"><button data-mpdec="${i}" aria-label="Manj porcij">−</button><span>${p.s}</span><button data-mpinc="${i}" aria-label="Več porcij">+</button></div></div></article>`};
+ return `<section class="sec"><div class="sh"><div><h2>Moj plan</h2>${planTabs()}<p class="lead">${C.when?`Naslednje kuhanje po tem planu je ${C.when}, za ${C.next==='s'?'četrtek in petek':'ponedeljek, torek in sredo'}.`:'Ta plan je končan.'} Plan je za 2 tedna: en nakup ali naročilo na 14 dni.</p></div>
+  <div class="row"><button class="btn tom" data-gen="${n&&n<14?'fill':'all'}">${ic('swap')}${n===0?'Zgeneriraj 2-tedenski plan':n<14?'Zapolni prazne dni':'Zgeneriraj nov plan'}</button>${S.mpPrev?`<button class="ib ghost" data-undo="1">Razveljavi</button>`:''}<span class="pill">${n} / 14 jedi</span>${n?`<span class="pill hp">${ic('bolt')}${tp} g beljakovin skupaj</span>`:''}</div>
+  <div class="budget"><label class="sw"><input type="checkbox" data-save ${S.save!==false?'checked':''}><span>Varčni način</span></label>${S.save!==false?`<label>meja <input type="number" min="40" step="10" inputmode="numeric" data-budget value="${S.budget||150}"> € / 2 tedna</label>`:''}${n&&Object.keys(PR).length?(()=>{const c=planCost(curP()),over=S.save!==false&&c>(S.budget||150);return `<span class="pill ${over?'over':'okb'}">${ic('cart')}~${eur(c)}${S.save!==false?(over?' · nad mejo':' · v meji'):''}</span>`})():''}<span class="lead" style="margin:0;font-size:13px">${S.save!==false?'Generator izbira jedi, ki si delijo sestavine, in ostane pod mejo.':'Generator izbira samo po raznolikosti in oceni.'}</span></div></div>
+  ${n?`<div class="sess"><div><b>Plan je pripravljen</b><div class="lead">${L.map(p=>esc(p.own!==undefined?(p.own||'Naredim sam'):(B[p.r]||{}).n||'')).join(' · ')}</div></div><div class="row"><button class="btn ghost" data-tolist="plan">${ic('cart')}Nakupovalni listek</button><button class="btn tom" data-session="p">${ic('play')}Začni kuhanje</button></div></div>`:''}
+  ${[0,1].map(w=>{const o=7*w;return `<h3 class="wkh">Teden ${w+1} <span>${dshort(C.dates[o])} – ${dshort(C.dates[o+6])}</span></h3><div class="mp7wrap"><div class="mp7">
+   ${GROUPS.filter(g=>g.w===w).map(g=>{const cols=g.k==='n'?'1/4':g.k==='s'?'4/6':'7/9';const items=g.idx.filter(i=>S.mp[i]);const nx=g.id===C.nextId;return `<div class="mph${g.k==='v'?' wk':''}${nx?' nx':''}" style="grid-column:${cols}"><span>${g.lab}${g.k!=='v'?' · '+g.idx.map(i=>MPD[DI(i)][0].toLowerCase()).join(', '):''}${nx?` <em>naslednje · ${C.when}</em>`:''}</span>${items.length&&g.k!=='v'?`<button class="gplay" data-gsess="${g.id}" title="Začni kuhanje za ta dan">${ic('play')}</button>`:''}</div>`}).join('')}
+   ${[0,1,2,3,4,5,6].map(j=>`<div class="mpc${j>=5?' wk':''}" style="grid-column:${j<5?j+1:j+2}">${slot(o+j)}</div>`).join('')}
+  </div></div>`}).join('')}
+  ${n?`<p style="margin-top:16px"><button class="ib ghost" data-mpclear="1">Počisti plan</button></p>`:''}</section>`;
+}
+function match(r){const qq=q.trim().toLowerCase();return (filt==='vse'||r.type===filt)&&(!cat||r.cat===cat)&&(!form||r.f===form)&&(!cu||r.cu===cu)&&(!mt||(r.mt||[]).includes(mt))&&(!onlyFav||S.fav.includes(r.id))&&(!onlyHP||isHP(r))&&(!onlyTop||RT(r.id)>=4)&&(!qq||r.n.toLowerCase().includes(qq)||r.ing.some(i=>i[0].toLowerCase().includes(qq)))}
+function cardsHtml(){
+ const qq=q.trim().toLowerCase();
+ const L=R.filter(match);if(0)R.filter(r=>(filt==='vse'||r.type===filt)&&(!cat||r.cat===cat)&&(!form||r.f===form)&&(!cu||r.cu===cu)&&(!mt||(r.mt||[]).includes(mt))&&(!onlyFav||S.fav.includes(r.id))&&(!onlyHP||isHP(r))&&(!qq||r.n.toLowerCase().includes(qq)||r.ing.some(i=>i[0].toLowerCase().includes(qq))));
+ if(!L.length)return '<p class="lead">Ni receptov za ta filter.</p>';
+ return L.map(r=>{const f=S.fav.includes(r.id);return `<div class="rc" style="position:relative"><button class="rco" data-open="${esc(r.id)}" style="border:0;background:none;padding:0;text-align:left;display:grid">${photo(r,1)}<div class="bd"><h3>${esc(r.n)}</h3>${metaLine(r)}<div class="row">${CATS[r.cat]?`<span class="tag">${ic(r.cat)}${CATS[r.cat]}</span>`:''}<span class="tag">${r.f?`<svg class="i" aria-hidden="true"><use href="#f-${r.f}"/></svg>`:''}${r.type==='prep'?(FORMS[r.f]||'Meal prep'):'Vikend'}</span>${r.cu?'<span class="tag">'+CU[r.cu]+'</span>':''}${r.t?'<span class="tag t">Stestirano</span>':''}${RT(r.id)?`<span class="tag sr">${ic('star')}${RT(r.id)}</span>`:''}</div></div></button>${(()=>{const inP=S.mp.some(p=>p&&p.r===r.id);return `<button class="addp${inP?' on':''}" data-mpt="${esc(r.id)}" aria-pressed="${inP}">${ic(inP?'check':'plus')}${inP?'V planu':'Plan'}</button>`})()}<button class="fav" data-fav="${esc(r.id)}" aria-pressed="${f}" aria-label="${f?'Odstrani iz izbire':'Dodaj v izbiro'}">${ic('heart')}</button></div>`}).join('');
+}
+function renderRecipes(){
+ const np=R.filter(r=>r.type==='prep').length;
+ const fic=k=>`<svg class="i" aria-hidden="true"><use href="#f-${k}"/></svg>`;
+ const DD=[['form','Oblika',FORMS,fic,form],['cat','Vrsta',CATS,k=>ic(k),cat],['cu','Kuhinja',CU,()=>'',cu],['mt','Metoda',MT,k=>ic(k),mt]];
+ const nact=[form,cat,cu,mt].filter(Boolean).length+(onlyHP?1:0)+(onlyFav?1:0)+(onlyTop?1:0);
+ const cnt=R.filter(match).length;
+ return `<section class="sec"><div class="sh"><div><h2>Recepti</h2><p class="lead">${R.length} receptov: ${np} za meal prep, ${R.length-np} za vikend. S srčkom dodaš v svojo izbiro (${S.fav.length}).</p></div></div>
+ <div class="fbar">
+  <div class="tabs" role="tablist">${[['vse','Vsi',R.length],['prep','Meal prep',np],['vikend','Vikend',R.length-np]].map(([k,l,n])=>`<button role="tab" data-f="${k}" aria-selected="${filt===k}">${l} <span>${n}</span></button>`).join('')}</div>
+  <div class="search"><input id="q" type="search" value="${esc(q)}" placeholder="Išči recept ali sestavino" aria-label="Išči recepte"></div>
+ </div>
+ <div class="frow">
+  <button class="tog hp" data-onlyhp="1" aria-pressed="${onlyHP}">${ic('bolt')}Proteinski ${HP}+ g</button>
+  <button class="tog" data-only="1" aria-pressed="${onlyFav}">${ic('heart')}Moja izbira</button>
+  <button class="tog st" data-onlytop="1" aria-pressed="${onlyTop}">${ic('star')}Ocena 4+</button>
+  <span class="sep"></span>
+  ${DD.map(([key,label,opts,icon,val])=>`<div class="dd${dd===key?' open':''}"><button class="ddb${val?' on':''}" data-dd="${key}" aria-expanded="${dd===key}">${val?icon(val)+esc(opts[val]):label}<svg class="i car" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>${dd===key?`<div class="ddp" role="menu"><button data-set="${key}:" class="${!val?'sel':''}">Vse</button>${Object.entries(opts).map(([k,l])=>`<button data-set="${key}:${k}" class="${val===k?'sel':''}">${icon(k)}${esc(l)}</button>`).join('')}</div>`:''}</div>`).join('')}
+  ${nact?`<button class="clr" data-clear="1">Počisti (${nact})</button>`:''}
+ </div>
+ ${pick?`<div class="pickbar">${ic('plan')}<b>${pickSlot>=0?'Izbiraš jed za '+MPD[DI(pickSlot)][1].toLowerCase()+(pickSlot>=7?' (2. teden)':''):'Izbiraš jedi za plan: '+mpl().length+' / 14'}</b><span class="sp"></span><button class="btn" data-v="plan">Končano</button></div>`:''}
+ <p class="lead" id="cnt" style="margin:0 0 12px">${cnt} ${cnt===1?'recept':cnt===2?'recepta':cnt<5?'recepti':'receptov'}</p>
+ <div class="grid" id="cards">${cardsHtml()}</div></section>`;
+}
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+ $('main').innerHTML=(view!=='recepti'?remindHtml():'')+(view==='nakup'?renderList():view==='recepti'?renderRecipes():view==='plan'?renderPlan():renderHome());
+}
+
+
+/* sestavine po korakih */
+const STOPW=new Set('v za ali in z s brez na od do sveža svež sveži mleta mleti mleto posušen posušena posušeni rdeča rdeči rdeče zelena zeleni zelene bela beli belo črni črna velike mini male light konzerva zamrznjen zamrznjeno očiščene rezinah prahu omaka omaki npr tip'.split(' '));
+const PASTA=/špaget|fusilli|penne|tagliatelle|makaron|ditalini|bucatini|orzo|testenin/;
+function ingStems(n,a){const l=n.toLowerCase().replace(/\(.*?\)/g,'');let w=(l.match(/[a-zčšžćđ]+/g)||[]).filter(x=>!STOPW.has(x)&&x.length>=3);if(!w.length)w=(l.match(/[a-zčšžćđ]+/g)||[]).filter(x=>x.length>=4);const st=w.map(x=>x.slice(0,Math.max(3,x.length-2)));
+ if(/piščan/.test(l))st.push('pišč');if(PASTA.test(l))st.push('testenin');if(/omaka/.test(l))st.push('omak');if(a==='m')st.push('mes');if(a==='z')st.push('zelenjav');return st}
+const STEPMAP=new WeakMap();
+function stepIngs(r){if(STEPMAP.has(r))return STEPMAP.get(r);const used=new Set();
+ const pass=(t,generic)=>{const tl=t.toLowerCase(),hit=[];r.ing.forEach((x,j)=>{if(used.has(j))return;const sts=ingStems(x[0],x[3]);const spec=generic?sts:sts.filter(z=>!['pišč','testenin','omak','mes','zelenjav'].includes(z));let ok=spec.some(z=>new RegExp('(^|[^a-zčšž])'+z).test(tl));if(!ok&&x[3]==='s'&&tl.includes('začimb'))ok=true;if(ok){hit.push(j);used.add(j)}});return hit};
+ const out=r.st.map(([t])=>pass(t,false));r.st.forEach(([t],i)=>{out[i].push(...pass(t,true));out[i].sort((x,y)=>x-y)});
+ STEPMAP.set(r,out);return out}
+const stepQty=(r,i,s)=>stepIngs(r)[i].map(j=>{const [n,q,u]=r.ing[j];return `<span class="sq"><b>${fmt(q*s,u)}</b> ${esc(n.replace(/\s*\(.*?\)/,''))}</span>`}).join('');
+const stepMin=m=>m?`<span class="min">${ic('clock')}${m} min</span>`:`<span class="min est">${ic('clock')}~2 min</span>`;
+/* recipe detail */
+let cur={r:null,s:1};
+function openRecipe(id,s){const r=B[id];if(!r)return;cur={r,s:s||(r.type==='prep'?2:3)};drawRecipe();showOv()}
+function showOv(){$('ov').classList.add('on');document.body.style.overflow='hidden'}
+function drawRecipe(){
+ const {r,s}=cur,f=S.fav.includes(r.id);
+ $('ov').style.setProperty('--c',r.c);
+ $('ov').innerHTML=`<div class="hero">${IMG[r.id]?`<img src="${esc(IMG[r.id])}" alt="">`:''}<div class="shade"></div><div class="tb"><button data-close>${ic('back')}Nazaj</button><button data-fav="${esc(r.id)}" aria-pressed="${f}">${ic('heart')}${f?'V izbiri':'Dodaj v izbiro'}</button></div><h2>${esc(r.n)}</h2></div>
+ <div class="wrap"><div class="stats"><div class="stat"><b>${r.min} min</b><span>skupni čas</span></div><div class="stat${isHP(r)?' hp':''}"><b>${r.p} g</b><span>beljakovin / porcijo</span></div><div class="stat"><b>${r.k} kcal</b><span>na porcijo, pribl.</span></div><div class="stat"><b>${r.type==='prep'?(FORMS[r.f]||'Meal prep'):'Vikend'}</b><span>${esc(r.keep)}</span></div></div>
+ <div class="rate"><b>Tvoja ocena</b>${starsHtml(r.id,1)}<span class="lead" style="margin:0">${RT(r.id)?['','Ni mi všeč','Slabše','V redu','Dobro','Odlično'][RT(r.id)]+(RT(r.id)<=2?' · generator je ne bo izbiral':RT(r.id)>=4?' · generator jo bo raje izbral':''):'Klikni zvezdico'}</span></div>
+ <div class="rgrid"><div><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:22px">Sestavine</h3><div class="step"><button data-rs="-1" aria-label="Manj porcij">−</button><span>${s} ${porc(s)}</span><button data-rs="1" aria-label="Več porcij">+</button></div></div>
+ ${r.ing.map(([n,q,u],j)=>`<div class="it"><input type="checkbox" id="ri${j}"><label for="ri${j}">${esc(n)}</label><span class="q">${fmt(q*s,u)}</span></div>`).join('')}
+ <div class="note"><b>Shranjevanje:</b> ${esc(r.keep)}. ${esc(r.tip)}</div></div>
+ <div><h3 style="font-size:22px;margin-bottom:6px">Postopek</h3><ol class="steps">${r.st.map(([t,m],i)=>`<li><div class="stx">${esc(t)}</div><div class="sqs">${stepMin(m)}${stepQty(r,i,s)}</div></li>`).join('')}</ol>
+ <div class="row" style="margin-top:18px"><button class="btn tom" data-startcook>${ic('play')}Kuhaj po korakih</button></div>
+ <p class="lead" style="margin-top:12px">Beljakovine in kalorije so ocena iz sestavin.${lastUsed(r.id)?' Nazadnje v planu pred '+(()=>{const w=Math.floor((Date.now()-lastUsed(r.id))/(7*864e5));return w<1?'manj kot tednom':w===1?'1 tednom':w+' tedni'})()+'.':''}</p></div></div></div>`;
+ $('ov').scrollTop=0;
+}
+
+/* cooking mode: one recipe or a whole session */
+let ck=null,tick=null,left=0,lock=null;
+function startCook(queue,title){
+ const steps=[{prep:1}];queue.forEach(({r,s})=>r.st.forEach(([t,m],i)=>steps.push({r,t,m,i,s})));
+ ck={queue,steps,i:0,title};
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}
+ showOv();drawCook();
+}
+function drawCook(){
+ clearInterval(tick);tick=null;
+ const {queue,steps,i,title}=ck,st=steps[i],N=steps.length-1;let body;
+ if(st.prep){const m={};queue.forEach(({r,s})=>r.ing.forEach(([n,q,u])=>{const k=n+'|'+u;(m[k]=m[k]||{n,u,q:0}).q+=q*s}));
+  body=`<div class="rn">Priprava · ${queue.map(({r,s})=>esc(r.n)+' ('+s+' '+porc(s)+')').join(', ')}</div><p class="big">Vse sestavine postavi na pult.</p>${Object.values(m).map((x,j)=>`<div class="it"><input type="checkbox" id="g${j}"><label for="g${j}">${esc(x.n)}</label><span class="q">${fmt(x.q,x.u)}</span></div>`).join('')}`;
+  $('ov').style.setProperty('--c',queue[0].r.c)}
+ else{left=st.m*60;$('ov').style.setProperty('--c',st.r.c);
+  body=`<div class="rn" style="--c:${st.r.c}"><i></i>${esc(st.r.n)}</div><p class="big">${esc(st.t)}</p>${stepIngs(st.r)[st.i].length?`<div class="sqs big">${stepQty(st.r,st.i,st.s)}</div>`:''}${st.m?`<div class="timer"><span class="clock" id="clk">${st.m}:00</span><button class="btn tom" id="tgo">${ic('play')}Zaženi ${st.m} min</button></div>`:''}`}
+ $('ov').innerHTML=`<div class="cm"><div class="wrap cmh"><button class="ib" data-close aria-label="Zapri">${ic('x')}</button><b>${esc(title)}</b><span class="lead" style="margin:0">${i}/${N}</span></div>
+ <div class="wrap dots">${steps.map((x,j)=>`<i class="${j<=i?'on':''}" style="${x.r?'--c:'+x.r.c:''}"></i>`).join('')}</div>
+ <div class="wrap cmb">${body}</div>
+ <div class="cmnav"><button class="btn ghost" data-cs="-1"${i===0?' disabled':''}>Nazaj</button><button class="btn" data-cs="1">${i===N?'Končano':'Naprej'}</button></div></div>`;
+ $('ov').scrollTop=0;
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+function close(){clearInterval(tick);tick=null;ck=null;$('ov').classList.remove('on');$('ov').innerHTML='';document.body.style.overflow='';try{lock&&lock.release()}catch(e){}lock=null}
+
+document.addEventListener('click',e=>{
+ {const cd=e.target.closest('article.card');if(cd&&!e.target.closest('button,select,input,a,label,textarea')){const o=cd.querySelector('button[data-open]');if(o){o.click();return}}}
+ const t=e.target.closest('button');if(!t){if(dd&&!e.target.closest('.dd')){dd='';render()}return}if(dd&&!t.closest('.dd')&&!t.dataset.dd){dd=''}const d=t.dataset;
+ if(d.thm){const t=THM[(THM.indexOf(getThm())+1)%3];try{localStorage.setItem('kuharica-theme',t)}catch(e){}applyThm();toast('Tema: '+THL[t]);return}
+ if(d.v){if(location.hash.slice(1)===d.v)route();else location.hash=d.v;return}
+ if(d.pick!==undefined){pick=true;pickSlot=+d.pick;filt=isWE(pickSlot)?'vikend':'prep';location.hash='recepti';return}
+ if(d.mpt){const i=S.mp.findIndex(p=>p&&p.r===d.mpt);const r=B[d.mpt];if(i>=0){S.mp[i]=null;toast('Odstranjeno iz plana')}else{let k=pickSlot>=0&&!S.mp[pickSlot]?pickSlot:-1;if(k<0){const O=planCtx().order;const pref=r&&r.type==='vikend'?[5,6,12,13,...O]:[...O,5,6,12,13];k=pref.find(j=>!S.mp[j]);}if(k===undefined||k<0){toast('Plan je poln (14 jedi)');return}S.mp[k]={r:d.mpt,s:isWE(k)?3:2};markUsed([d.mpt]);toast('Dodano za '+MPD[DI(k)][1].toLowerCase()+(k>=7?' (2. teden)':'')+(!isWE(k)?' (kuhanje v '+(DI(k)<3?'nedeljo':'sredo')+')':''));if(pickSlot>=0){pickSlot=-1;pick=false;save();location.hash='plan';return}}save();if(view==='recepti'){$('cards').innerHTML=cardsHtml();const pb=document.querySelector('.pickbar b');if(pb)pb.textContent='Izbiraš jedi za plan: '+mpl().length+' / 14'}else render();return}
+ if(d.auto!==undefined){const i=+d.auto,old=S.mp[i];const used=new Set();S.P.forEach(P=>P.mp.forEach(p=>p&&p.r&&used.add(p.r)));const x=SLOTS.find(y=>y.k===MPK[DI(i)]);const id=pickSmart(testFor(x,false),used,S.mp.map((p,j)=>j===i?null:p),i);if(!id){toast('Ni več prostih receptov za ta dan');return}S.mp[i]={r:id,s:old&&old.s||(isWE(i)?3:2)};markUsed([id]);save();render();toast((old&&old.r?'Zamenjano: ':'Dodano: ')+B[id].n);return}
+ if(d.own!==undefined){S.mp[+d.own]={own:'',s:isWE(+d.own)?3:2};save();render();setTimeout(()=>{const x=document.querySelector(`[data-ownname="${d.own}"]`);x&&x.focus()},50);return}
+ if(d.mprm!==undefined){S.mp[+d.mprm]=null;save();render();return}
+ if(d.mpinc!==undefined||d.mpdec!==undefined){const i=+(d.mpinc??d.mpdec),p=S.mp[i];p.s=Math.max(1,Math.min(12,p.s+(d.mpinc!==undefined?1:-1)));save();render();return}
+ if(d.mpclear){S.mp=Array(14).fill(null);S.checkedP={};save();render();return}
+ if(d.src){S.src=d.src;save();render();return}
+ if(d.psel!==undefined){S.sel=+d.psel;if(d.go==='nakup')S.src='plan';save();if(d.go&&view!==d.go){location.hash=d.go;return}render();return}
+ if(d.diet){S.diet=d.diet;save();const y=scrollY;render();scrollTo(0,y);return}
+ if(d.hs){const [id,dir]=d.hs.split(':');const el=$('hs-'+id);if(el)el.scrollBy({left:+dir*el.clientWidth*.85,behavior:'smooth'});return}
+ if(d.hall){form=cat=cu=mt='';onlyHP=onlyFav=onlyTop=false;q='';if(d.hall==='vikend'){filt='vikend'}else{filt='vse';form=d.hall}location.hash='recepti';return}
+ if(d.rord!==undefined){const P=S.P[+d.rord];P.ordered=!P.ordered;save();render();toast(P.ordered?'Označeno kot naročeno':'Oznaka odstranjena');return}
+ if(d.rgen!==undefined){S.sel=+d.rgen;S.mp=genPlan(true);markUsed(mpl().map(p=>p.r));save();toast('Plan za '+prange(curP())+' je pripravljen');if(view!=='plan'){location.hash='plan';return}render();return}
+ if(d.tolist){S.src=d.tolist;save();location.hash='nakup';return}
+ if(d.inc||d.dec){const k=d.inc||d.dec,p=S.plan[k];p.s=Math.max(1,Math.min(8,p.s+(d.inc?1:-1)));save();render();return}
+ if(d.open){openRecipe(d.open,+d.s||0);return}
+ if(d.cook){const r=B[d.cook];if(r)startCook([{r,s:+d.s||1}],r.n);return}
+ if(d.gen){S.mpPrev=JSON.parse(JSON.stringify(S.mp));const all=d.gen==='all';
+  const wk=planCtx().dates[0].toDateString();if(S.genWeek!==wk)S.genUndo=null;S.genWeek=wk;if(all&&S.genUndo){Object.entries(S.genUndo).forEach(([k,v])=>{if(v)S.used[k]=v;else delete S.used[k]})}S.mp=genPlan(all);const nu={};mpl().forEach(p=>{if(!(p.r in nu))nu[p.r]=(S.used||{})[p.r]||0});S.genUndo=nu;markUsed(mpl().map(p=>p.r));S.checkedP={};save();render();{const c=smartOn()?planCost(curP()):0;toast((all?'Nov plan je pripravljen':'Prazni dnevi so zapolnjeni')+(c?' · ~'+eur(c)+(c>S.budget?' (meje '+S.budget+' € ni bilo mogoče doseči)':''):''))}return}
+ if(d.undo){if(S.mpPrev){S.mp=S.mpPrev;S.mpPrev=null;save();render();toast('Razveljavljeno')}return}
+ if(d.gsess){const g=GROUPS.find(x=>x.id===d.gsess);const q2=g.idx.map(i=>S.mp[i]).filter(Boolean).map(p=>({r:B[p.r],s:p.s})).filter(x=>x.r);if(q2.length)startCook(q2,(g.k==='n'?'Nedeljsko kuhanje':'Sredino kuhanje')+(g.w?' · 2. teden':''));return}
+ if(d.session==='p'){const q2=mpl().map(p=>({r:B[p.r],s:p.s})).filter(x=>x.r);if(q2.length)startCook(q2,'Kuhanje po planu');return}
+ if(d.session){const xs=PREP.filter(x=>x.cook===d.session);startCook(xs.map(x=>({r:B[S.plan[x.k].r],s:S.plan[x.k].s})).filter(x=>x.r),d.session==='n'?'Nedeljsko kuhanje':'Sredino kuhanje');return}
+ if('close' in d){close();return}
+ if(d.rs){cur.s=Math.max(1,Math.min(12,cur.s+ +d.rs));drawRecipe();return}
+ if('startcook' in d){startCook([{r:cur.r,s:cur.s}],cur.r.n);return}
+ if(d.cs){const N=ck.steps.length-1;if(+d.cs>0&&ck.i>=N){close();toast('Dober tek!');return}ck.i=Math.max(0,ck.i+ +d.cs);drawCook();return}
+ if(t.id==='tgo'){if(tick){clearInterval(tick);tick=null;t.textContent='Nadaljuj';return}const c=$('clk');t.textContent='Ustavi';tick=setInterval(()=>{left--;const m=Math.floor(Math.max(0,left)/60),s=Math.max(0,left)%60;c.textContent=m+':'+String(s).padStart(2,'0');if(left<=0){clearInterval(tick);tick=null;c.classList.add('end');c.textContent='Gotovo';t.textContent='Znova';left=ck.steps[ck.i].m*60;beep()}},1000);return}
+ if(d.hp){S.hp=+d.hp;save();render();return}
+ if(d.swap){const k=d.swap,x=SLOTS.find(y=>y.k===k),used=new Set(Object.values(S.plan).map(p=>p.r)),wasHP=isHP(B[S.plan[k].r]);S.plan[k].r=pickOne(testFor(x,wasHP),used)||pickOne(testFor(x,false),used)||S.plan[k].r;save();render();return}
+ if(d.f){filt=d.f;dd='';render();return}
+ if(d.dd){dd=dd===d.dd?'':d.dd;render();return}
+ if(d.set!==undefined){const [k,v]=d.set.split(':');if(k==='form')form=v;if(k==='cat')cat=v;if(k==='cu')cu=v;if(k==='mt')mt=v;dd='';render();return}
+ if(d.clear){form=cat=cu=mt='';onlyHP=onlyFav=onlyTop=false;dd='';render();return}
+ if(d.form2!==undefined){form=d.form2;render();return}
+ if(d.cat!==undefined){cat=d.cat;render();return}
+ if(d.cu!==undefined){cu=d.cu;render();return}
+ if(d.mt!==undefined){mt=d.mt;render();return}
+ if(d.only){onlyFav=!onlyFav;render();return}
+ if(d.onlyhp){onlyHP=!onlyHP;render();return}
+ if(d.onlytop){onlyTop=!onlyTop;render();return}
+ if(d.rate){const [id,n]=d.rate.split(':');if(!S.rate)S.rate={};const v=+n;if(S.rate[id]===v)delete S.rate[id];else S.rate[id]=v;save();if($('ov').classList.contains('on')&&cur.r)drawRecipe();if(view==='recepti')$('cards').innerHTML=cardsHtml();toast(S.rate[id]?'Ocena: '+v+' / 5':'Ocena odstranjena');return}
+ if(d.fav){const i=S.fav.indexOf(d.fav);if(i>=0)S.fav.splice(i,1);else S.fav.push(d.fav);save();if($('ov').classList.contains('on')&&cur.r)drawRecipe();if(view==='recepti')$('cards').innerHTML=cardsHtml();toast(i>=0?'Odstranjeno iz izbire':'Dodano v izbiro');return}
+ if(t.id==='next'){S.w++;S.plan=pickWeek();markUsed(Object.values(S.plan).map(p=>p.r));S.checked={};S.extra=S.extra.filter(x=>!x.d);save();render();scrollTo(0,0);toast('Teden '+(S.w+1)+' je pripravljen');return}
+ if(t.id==='toList'){location.hash='nakup';return}
+ if(t.id==='pantry'){S.hidePantry=!S.hidePantry;save();render();return}
+ if(t.id==='pdf'){exportPDF();return}
+ if(t.id==='uncheck'){if(S.src==='plan')S.checkedP={};else S.checked={};S.extra.forEach(x=>x.d=false);save();render();return}
+ if(d.rm){S.extra.splice(+d.rm,1);save();render();return}
+ if(t.id==='copy'){const items=shopping(),out=[];Object.keys(AISLE).forEach(a=>{const L=items.filter(i=>i.a===a&&!CK()[i.k]);if(!L.length||(S.hidePantry&&a==='s'))return;out.push(AISLE[a].toUpperCase());L.forEach(i=>out.push('☐ '+i.n+' – '+fmt(i.q,i.u,1)));out.push('')});S.extra.filter(x=>!x.d).forEach(x=>out.push('☐ '+x.t));navigator.clipboard.writeText(out.join('\n')).then(()=>toast('Listek kopiran')).catch(()=>toast('Kopiranje ni uspelo'));return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.slot){S.plan[t.dataset.slot].r=t.value;save();render();return}
+ if(t.dataset.form){const k=t.dataset.form;S.forms[k]=t.value;const used=new Set(Object.entries(S.plan).filter(([kk])=>kk!==k).map(([,p])=>p.r));S.plan[k].r=pickOne(r=>r.type==='prep'&&r.f===t.value,used)||S.plan[k].r;save();render();return}
+ if(t.dataset.ck!==undefined){const C=CK();if(t.checked)C[t.dataset.ck]=1;else delete C[t.dataset.ck];save();const y=scrollY;render();if(listDone()){scrollTo(0,0);toast('Vse sestavine so na voljo')}else scrollTo(0,y);return}
+ if(t.dataset.save!==undefined){S.save=t.checked;save();render();return}
+ if(t.dataset.budget!==undefined){const v=Math.max(40,Math.round(+t.value||150));S.budget=v;save();render();return}
+ if(t.dataset.ownname!==undefined){const p=S.mp[+t.dataset.ownname];if(p){p.own=t.value.trim();save()}return}
+ if(t.dataset.ex!==undefined){S.extra[+t.dataset.ex].d=t.checked;save();render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('cards').innerHTML=cardsHtml();const n=R.filter(match).length;$('cnt').textContent=n+' '+(n===1?'recept':n===2?'recepta':n<5?'recepti':'receptov')}});
+document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault();const v=$('addi').value.trim();if(!v)return;S.extra.push({t:v.slice(0,80),d:false});save();render();$('addi').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ov').classList.contains('on'))close();else if(dd){dd='';render()}}});
+
+
+let jspdfP=null;
+function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;jspdfP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});return jspdfP}
+const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+async function exportPDF(){
+ const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+ try{
+  toast('Pripravljam PDF …');
+  await loadJsPDF();
+  const [f1,f2]=await Promise.all(['fonts/DejaVuSans.ttf','fonts/DejaVuSans-Bold.ttf'].map(u=>fetch(u).then(r=>r.arrayBuffer())));
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  doc.addFileToVFS('dv.ttf',b64(f1));doc.addFont('dv.ttf','dv','normal');doc.addFileToVFS('dvb.ttf',b64(f2));doc.addFont('dvb.ttf','dv','bold');
+  const C=CK(),items=shopping(),W=210,M=16;let y=20;
+  const head=()=>{doc.setFont('dv','bold');doc.setFontSize(20);doc.setTextColor(42,51,46);doc.text('Nakupovalni listek',M,y);y+=7;doc.setFont('dv','normal');doc.setFontSize(10);doc.setTextColor(118,128,122);
+   const src=S.src==='plan'?'Moj plan: '+mpl().map(p=>(B[p.r]||{}).n).filter(Boolean).join(', '):'Tedenski plan, teden '+(S.w+1);
+   doc.splitTextToSize(src+' · '+new Date().toLocaleDateString('sl-SI'),W-2*M).forEach(l=>{doc.text(l,M,y);y+=5});
+   const tot=items.filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0);if(tot){doc.setFont('dv','bold');doc.setTextColor(77,132,102);doc.text('Ocena nakupa v Spar Online: ~'+eur(tot)+' (okvirno, cele embalaže)',M,y);y+=5}y+=4};
+  head();
+  const line=(name,qty,done)=>{if(y>282){doc.addPage();y=20}doc.setDrawColor(150,160,154);doc.setLineWidth(.3);doc.rect(M,y-3.6,4,4);if(done){doc.setDrawColor(77,132,102);doc.setLineWidth(.6);doc.line(M+.8,y-1.6,M+1.8,y-.4);doc.line(M+1.8,y-.4,M+3.4,y-3)}
+   doc.setFont('dv','normal');doc.setFontSize(11);doc.setTextColor(done?160:42,done?166:51,done?162:46);doc.text(doc.splitTextToSize(name,120)[0],M+7,y);if(qty)doc.text(qty,W-M,y,{align:'right'});doc.setDrawColor(232,236,230);doc.setLineWidth(.2);doc.line(M+7,y+2,W-M,y+2);y+=7};
+  Object.keys(AISLE).forEach(a=>{const L=items.filter(i=>i.a===a).sort((x,z)=>x.n.localeCompare(z.n,'sl'));if(!L.length||(S.hidePantry&&a==='s'))return;if(y>270){doc.addPage();y=20}
+   y+=2;doc.setFont('dv','bold');doc.setFontSize(12);doc.setTextColor(77,132,102);doc.text(AISLE[a]+(a==='s'?' (preveri doma)':''),M,y);y+=7;L.forEach(i=>{const c=cost(i);line(i.n,fmt(i.q,i.u,1)+(c!=null?'   ~'+eur(c):''),!!C[i.k])})});
+  if(S.extra.length){y+=2;doc.setFont('dv','bold');doc.setFontSize(12);doc.setTextColor(77,132,102);doc.text('Dodano ročno',M,y);y+=7;S.extra.forEach(e=>line(e.t,'',e.d))}
+  const buf=doc.output('arraybuffer');
+  if(dl)await dl.save({filename:'nakupovalni-listek.pdf',data:buf});else doc.save('nakupovalni-listek.pdf');
+  toast('PDF shranjen');
+ }catch(e){const c=e&&e.code;toast(c==='declined'?'Shranjevanje preklicano':c==='host_unavailable'?'Odpri app v brskalniku za shranjevanje PDF':'PDF ni uspel')}
+}
+
+/* tema: auto / svetla / temna (shranjeno na tej napravi) */
+const THM=['auto','light','dark'],THL={auto:'Samodejno',light:'Svetla',dark:'Temna'},THI={auto:'auto',light:'sun',dark:'moon'};
+function getThm(){try{return localStorage.getItem('kuharica-theme')||'auto'}catch(e){return 'auto'}}
+function applyThm(){const t=getThm();if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);const b=$('thm');if(b){b.innerHTML=ic(THI[t])+'<span>'+THL[t]+'</span>';b.title='Tema: '+THL[t]+' (klikni za menjavo)'}}
+function route(){applyThm();rollPlans();autoGen();const h=location.hash.slice(1);view=h==='teden'?'domov':['domov','plan','nakup','recepti'].includes(h)?h:'domov';if(view!=='recepti'){pick=false;pickSlot=-1}render();scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+route();
+fetch('recipes.json').then(x=>x.json()).then(a=>{if(!Array.isArray(a))return;R=R.concat(a.filter(x=>x&&x.id&&!B[x.id]&&Array.isArray(x.ing)&&Array.isArray(x.st)));B=Object.fromEntries(R.map(r=>[r.id,r]));render()}).catch(()=>{});
+fetch('prices.json').then(x=>x.ok?x.json():{}).then(m=>{if(m&&m.items){PR=m.items;PRD=String(m.date||'');render()}}).catch(()=>{});
+fetch('images.json').then(x=>x.ok?x.json():{}).then(m=>{if(m&&typeof m==='object'){for(const[k,v]of Object.entries(m))if(typeof v==='string'&&/^images\/[\w-]+\.webp$/.test(v))IMG[k]=v;render()}}).catch(()=>{});
+
+(async()=>{
+ if(!window.claude||!window.claude.use){$('sync').textContent='Shranjeno v tej napravi';return}
+ try{
+  const db=await window.claude.use('db'),user=await window.claude.use('user');
+  const id=user?await user.id():null;
+  if(!db||!id){$('sync').textContent='Shranjeno v tej napravi';return}
+  ref=db.doc('data/users/'+id+'/kuharica');
+  const to=setTimeout(()=>{$('sync').textContent='Oblak še ni dosegljiv'},10000);
+  const snap=await ref.get();clearTimeout(to);
+  if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));if(d&&d.plan){if(d.P){delete d.mp;delete d.checkedP}S=Object.assign(S,d);fix();render()}$('sync').textContent='Shranjeno v oblaku'}
+  else{push()}
+ }catch(e){$('sync').textContent='Shranjeno v tej napravi'}
+})();
+}
+</script>
+</body>
+</html>

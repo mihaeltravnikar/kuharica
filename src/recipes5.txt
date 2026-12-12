@@ -1,0 +1,24 @@
+@shawarma-wrap|Piščančji shawarma wrap s česnovim jogurtom|prep|#c2783a|30|piscanec|3 dni v hladilniku · nadev zamrzne|Nadev in jogurt hrani posebej, wrap zavij šele pred jedjo, da tortilja ne razmoči.
+i piščančja bedra brez kosti,150,g,m; velike tortilje,1,kos,t; grški jogurt,50,g,l; česen,1,strok,z; kumara,0.25,kos,z; paradižnik,0.5,kos,z; rdeča čebula,0.25,kos,z; rimska solata,0.15,kos,z; mleta kumina,0.5,žlička,s; dimljena paprika,0.5,žlička,s; kurkuma,0.25,žlička,s; limona,0.25,kos,z; olivno olje,1,žlička,k
+- Piščanca premešaj z oljem, kumino, dimljeno papriko, kurkumo in sokom polovice limone. {3}
+- V ponvi ga peci 10 minut, da se lepo zapeče, nato ga nareži na trakove. {10}
+- Grški jogurt zmešaj s strtim česnom, soljo in preostalim limoninim sokom. {2}
+- Nareži kumaro, paradižnik, rdečo čebulo in solato. {5}
+- Tortiljo namaži s česnovim jogurtom, dodaj zelenjavo in piščanca ter jo tesno zavij. {2}
+- Wrap na suhi ponvi zapeci na spoju, da se zapre. {2}
+
+@cevapi-wrap|Wrap s čevapčiči, ajvarjem in kajmakom|prep|#b0503a|30|govedina|3 dni v hladilniku · čevapčiči zamrznejo|Balkanska klasika v wrapu: ajvar in kajmak namesto omake, rdeča čebula za svežino.
+i mleto goveje meso,140,g,m; velike tortilje,1,kos,t; ajvar,2,žlica,k; kajmak ali kisla smetana,1.5,žlica,l; rdeča čebula,0.25,kos,z; rimska solata,0.15,kos,z; česen,1,strok,z; sladka paprika,0.5,žlička,s; soda bikarbona,0.1,žlička,s
+- Mleto meso zgneti s strtim česnom, sladko papriko, soljo, sodo bikarbono in 1 žlico vode, nato oblikuj 4–5 čevapčičev. {6}
+- Čevapčiče peci v ponvi ali na žaru 8–10 minut, da so z vseh strani zapečeni. {10}
+- Rdečo čebulo nareži na tanke kolobarje, solato na trakove. {3}
+- Tortiljo namaži z ajvarjem in kajmakom, dodaj solato, čevapčiče in čebulo ter jo tesno zavij. {2}
+- Wrap zapeci na suhi ponvi, da se zapre. {2}
+
+@breakfast-burrito|Zajtrkovalni burrito z jajci in piščančjo klobaso|prep|#d09a3a|30|piscanec|4 dni v hladilniku · zamrzne do 3 mesece|Zavij v papir za peko in folijo; iz zamrzovalnika 2 min v mikrovalovki, nato 2 min v ponvi.
+i jajca,2,kos,l; piščančje klobase,90,g,m; krompir,120,g,z; velike tortilje,1,kos,t; naribani sir (gauda ali cheddar),25,g,l; salsa,1.5,žlica,k; mlada špinača,20,g,z; sladka paprika,0.5,žlička,s; olje za cvrtje,1,žlička,k
+- Krompir nareži na majhne kocke in ga v ponvi na olju peci 12 minut, da je zlato zapečen. Začini s sladko papriko in soljo. {12}
+- Dodaj na kolobarje narezano piščančjo klobaso in peci še 3 minute. {3}
+- Primešaj špinačo, da ovene, nato dodaj stepena jajca in jih mehko umešaj. {3}
+- Na tortiljo daj nadev, sir in salso, zavij stranice navznoter in tesno zvij. {2}
+- Burrito zapeci na suhi ponvi na spoju, ohladi in zavij v papir za peko. {3}

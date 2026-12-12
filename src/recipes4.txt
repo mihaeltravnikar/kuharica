@@ -1,0 +1,43 @@
+@singapore-noodles|Singapurski rezanci s piščancem in kozicami|prep|#d9a13a|30|piscanec|3 dni v hladilniku|Navdih: RecipeTin Eats, Singapore noodles. Namesto char siu svinjine piščanec, značilen okus da curry v prahu.
+i piščančje prsi,110,g,m; kozice (očiščene),60,g,m; riževi rezanci,60,g,t; jajca,1,kos,l; rdeča paprika,0.5,kos,z; spomladanska čebula,1,kos,z; ingver,5,g,z; sojina omaka,1,žlica,k; curry v prahu,1,žlička,s; olje za cvrtje,1,žlica,s
+- Riževe rezance prelij z vrelo vodo, pusti 5 minut in odcedi. {5}
+- Sojino omako zmešaj s curryjem v prahu in 1 žlico vode. {1}
+- V ponvi na olju na hitro spoci na trakove narezanega piščanca, dodaj kozice in peci še 2 minuti, nato vzemi iz ponve. {6}
+- Jajce stepi in ga v isti ponvi speci kot tanko omleto, nato ga nareži na trakove. {3}
+- Na trakove narezano papriko, ingver in mlado čebulo praži 2 minuti. {2}
+- Dodaj rezance, piščanca, kozice in omako ter mešaj, da se rezanci obarvajo rumeno. {3}
+- Primešaj jajce in razdeli v posode.
+
+@beef-ramen-noodles|Goveji ramen rezanci iz ene ponve|prep|#8f4a2a|20|govedina|3 dni v hladilniku|Navdih: RecipeTin Eats, Asian beef ramen noodles. Rezanci se skuhajo kar v ponvi, brez dodatnega lonca.
+i mleto goveje meso,140,g,m; ramen rezanci,70,g,t; korenje,0.5,kos,z; brokoli,100,g,z; spomladanska čebula,1,kos,z; česen,1,strok,z; ingver,5,g,z; sojina omaka,1.5,žlica,k; ostrigina omaka,1,žlica,k; rjavi sladkor,1,žlička,s; sezamovo olje,1,žlička,k
+- Mleto meso v ponvi peci 5 minut, da se lepo zapeče in karamelizira. {5}
+- Dodaj česen, ingver in na palčke narezano korenje ter praži 2 minuti. {2}
+- Prilij 150 ml vode, sojino in ostrigino omako ter rjavi sladkor in zavri. {2}
+- Dodaj ramen rezance in brokoli, pokrij in kuhaj 3 minute, vmes rezance razrahljaj. {3}
+- Ko rezanci vpijejo omako, primešaj sezamovo olje in mlado čebulo ter razdeli v posode.
+
+@yakisoba|Piščančji yakisoba z zeljem|prep|#a86a2e|25|piscanec|3 dni v hladilniku|Navdih: japonski yakisoba (Just One Cookbook, Norecipes). Omaka iz worcestershire omake, kečapa in soje.
+i piščančja bedra brez kosti,140,g,m; jajčni rezanci,70,g,t; zelje,120,g,z; korenje,0.5,kos,z; čebula,0.25,kos,z; worcestershire omaka,1,žlica,k; sojina omaka,1,žlica,k; ketchup,1,žlica,k; ostrigina omaka,1,žlička,k; olje za cvrtje,1,žlica,s
+- Jajčne rezance skuhaj po navodilih in odcedi. {6}
+- Worcestershire omako, sojino omako, kečap in ostrigino omako zmešaj v omako. {1}
+- Piščanca nareži na koščke in ga v ponvi na olju peci 5 minut. {5}
+- Dodaj čebulo, na palčke narezano korenje in narezano zelje ter praži 4 minute, da se zelje zmehča. {4}
+- Dodaj rezance in omako ter mešaj 2 minuti, da se vse obarva. {2}
+- Razdeli v posode.
+
+@japchae|Japchae z govedino in zelenjavo|prep|#6f7d3a|30|govedina|3 dni v hladilniku|Navdih: korejski japchae (RecipeTin Eats, Maangchi). Namesto rezancev iz sladkega krompirja riževi rezanci; jé se topel ali hladen.
+i goveji zrezek (ramstek ali rib eye),110,g,m; riževi rezanci,60,g,t; mlada špinača,50,g,z; korenje,0.5,kos,z; rdeča paprika,0.5,kos,z; šampinjoni,60,g,z; česen,1,strok,z; sojina omaka,1.5,žlica,k; rjavi sladkor,1,žlička,s; sezamovo olje,1,žlička,k; sezam,1,žlička,s
+- Govedino nareži na tanke trakove in jo marinira v polovici sojine omake, česnu in rjavem sladkorju. {5}
+- Riževe rezance prelij z vrelo vodo, pusti 5 minut, odcedi in jih na kratko nareži s škarjami. {5}
+- V ponvi na hitro posebej popraži korenje, papriko in šampinjone, nazadnje še špinačo, da ovene. {6}
+- Govedino peci na močnem ognju 2 minuti. {2}
+- V veliki skledi zmešaj rezance, zelenjavo, govedino, preostalo sojino omako, sezamovo olje in sezam. {2}
+- Razdeli v posode.
+
+@garlic-shrimp-noodles|Česnovi rezanci s kozicami in brokolijem|prep|#c9a24a|20|riba|2–3 dni v hladilniku|Navdih: Norecipes, The best garlic noodles. Maslena česnova omaka z ostrigino omako in parmezanom.
+i kozice (očiščene),130,g,m; jajčni rezanci,70,g,t; brokoli,100,g,z; česen,3,strok,z; maslo,15,g,l; ostrigina omaka,1,žlica,k; sojina omaka,1,žlička,k; parmezan,10,g,l; spomladanska čebula,1,kos,z
+- Jajčne rezance skuhaj po navodilih, zadnji 2 minuti dodaj brokoli in odcedi. {6}
+- V ponvi stopi maslo in na njem 1 minuto praži drobno sesekljan česen. {2}
+- Dodaj kozice in jih peci 3 minute, da porozovijo. {3}
+- Primešaj ostrigino in sojino omako, nato rezance in brokoli ter dobro premešaj. {2}
+- Potresi s parmezanom in mlado čebulo ter razdeli v posode.

@@ -1,0 +1,41 @@
+@cajun-tray|Cajun piščanec s papriko iz pečice|prep|#c4562e|35|piscanec|4 dni v hladilniku|Navdih: Jamie Oliver, Cajun chicken traybake. Riž skuhaj posebej, jogurt dodaj šele pred jedjo.
+i piščančja bedra brez kosti,160,g,m; rdeča paprika,0.5,kos,z; zelena paprika,0.5,kos,z; rdeča čebula,0.5,kos,z; riž basmati,60,g,t; grški jogurt,40,g,l; olivno olje,1,žlica,s; cajun začimba,1,žlička,s; dimljena paprika,0.5,žlička,s
+- Pečico segrej na 220 °C. {5}
+- Papriko in rdečo čebulo nareži na trakove, piščanca na večje kose. {5}
+- Vse stresi na pekač, prelij z olivnim oljem, potresi s cajun začimbo in dimljeno papriko ter premešaj. {2}
+- Peci 25 minut, na polovici premešaj. {25}
+- Medtem skuhaj riž v multicookerju. {15}
+- Razdeli v posode: riž, piščanec z zelenjavo, ob strani grški jogurt.
+
+@salmon-gnocchi|Losos z njoki in pestom iz pečice|prep|#4f7d5c|30|riba|3 dni v hladilniku|Navdih: sheet-pan njoki iz Love and Lemons in Delicious. Njoki gredo v pečico surovi, brez kuhanja.
+i lososov file,130,g,m; njoki,160,g,t; brokoli,120,g,z; češnjev paradižnik,100,g,z; pesto genovese,1.5,žlica,k; olivno olje,1,žlica,s; limona,0.25,kos,z; česen,1,strok,z
+- Pečico segrej na 220 °C. {5}
+- Njoke, brokoli in češnjev paradižnik premešaj z olivnim oljem, česnom in polovico pesta ter razporedi po pekaču. {3}
+- Peci 15 minut, da se njoki zlato zapečejo. {15}
+- Lososa namaži s preostalim pestom, ga položi med njoke in peci še 12 minut. {12}
+- Pokapaj z limono in razdeli v posode.
+
+@meatball-tray|Mesne kroglice s fižolom in paradižnikom iz pečice|prep|#a8452f|35|govedina|4 dni v hladilniku · zamrzne do 3 mesece|Navdih: Jamie Oliver, meatball traybake z belim fižolom. Odlično tudi s kosom kruha.
+i mleto goveje meso,140,g,m; beli fižol (konzerva),100,g,k; pasirani paradižnik,120,g,k; češnjev paradižnik,60,g,z; čebula,0.25,kos,z; česen,1,strok,z; parmezan,10,g,l; drobtine,1,žlica,t; jajca,0.25,kos,l; origano,0.5,žlička,s; olivno olje,0.5,žlica,s
+- Pečico segrej na 220 °C. {5}
+- Mleto meso zgneti z drobtinami, jajcem, polovico parmezana in origanom ter oblikuj kroglice. {8}
+- Na pekač stresi beli fižol, pasirani paradižnik, sesekljano čebulo, česen in češnjev paradižnik, premešaj in začini. {3}
+- Kroglice položi na vrh, pokapaj z olivnim oljem in peci 20 minut. {20}
+- Potresi s preostalim parmezanom in razdeli v posode.
+
+@noodle-tray|Pekoč piščanec z rezanci iz pečice|prep|#b8402a|35|piscanec|3 dni v hladilniku|Navdih: Jamie Oliver, chicken noodle traybake. Namesto gochujang paste sta tu sriracha in med.
+i piščančja bedra brez kosti,160,g,m; riževi rezanci,60,g,t; brokoli,100,g,z; korenje,0.5,kos,z; spomladanska čebula,1,kos,z; sojina omaka,1,žlica,k; sriracha,1,žlička,k; med,1,žlička,s; ingver,5,g,z; česen,1,strok,z; sezam,1,žlička,s
+- Pečico segrej na 220 °C. {5}
+- Sojino omako, sriracho, med, nariban ingver in česen zmešaj v marinado ter v njej obrni piščanca. {3}
+- Piščanca in na palčke narezano korenje razporedi po pekaču in peci 15 minut. {15}
+- Dodaj brokoli, prelij s preostalo marinado in peci še 10 minut. {10}
+- Medtem riževe rezance prelij z vrelo vodo, pusti 5 minut in odcedi. {5}
+- Rezance premešaj s piščancem in zelenjavo, potresi s sezamom in narezano mlado čebulo.
+
+@squash-chicken|Piščanec z bučo in čičeriko iz pečice|prep|#d0843a|35|piscanec|4 dni v hladilniku|Navdih: Jamie Oliver, harissa chicken traybake. Namesto harisse dimljena paprika in kumina.
+i piščančje prsi,150,g,m; buča hokaido,200,g,z; čičerika (konzerva),80,g,k; rdeča čebula,0.5,kos,z; grški jogurt,40,g,l; limona,0.25,kos,z; dimljena paprika,1,žlička,s; mleta kumina,0.5,žlička,s; olivno olje,1,žlica,s; svež peteršilj,0.25,šopek,z
+- Pečico segrej na 220 °C. {5}
+- Bučo nareži na krhlje, rdečo čebulo na četrtine, čičeriko odcedi. {5}
+- Vse skupaj s piščancem premešaj z olivnim oljem, dimljeno papriko in kumino ter razporedi po pekaču. {2}
+- Peci 25 minut, da je buča mehka in piščanec pečen. {25}
+- Pokapaj z limono, potresi s peteršiljem in razdeli v posode. Jogurt dodaj pred jedjo.

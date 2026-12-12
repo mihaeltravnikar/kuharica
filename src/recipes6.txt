@@ -1,0 +1,42 @@
+@tuna-macaroni-salad|Makaronova solata s tuno, koruzo in jajcem|prep|#d9b44a|25|riba|3 dni v hladilniku|Domača klasika: makaroni, tuna in koruza s kremnim prelivom iz jogurta in majoneze. Najboljša je naslednji dan.
+i makaroni,70,g,t; tuna v lastnem soku,110,g,k; koruza (konzerva),60,g,k; jajca,1,kos,l; kisle kumarice,40,g,k; rdeča čebula,0.15,kos,z; grški jogurt,40,g,l; light majoneza,1,žlica,k; gorčica,0.5,žlička,k; limona,0.15,kos,z; svež peteršilj,0.15,šopek,z
+- Makarone skuhaj po navodilih, odcedi in splakni s hladno vodo. {10}
+- Jajce kuhaj 10 minut, ohladi, olupi in nareži na kocke. {10}
+- Grški jogurt, majonezo, gorčico in limonin sok zmešaj v preliv ter začini s soljo in poprom. {2}
+- Nareži kisle kumarice, rdečo čebulo in peteršilj, tuno odcedi. {4}
+- V skledi zmešaj makarone, tuno, koruzo, kumarice, čebulo in preliv, nazadnje rahlo primešaj jajce. {2}
+- Razdeli v posode in ohladi.
+
+@nicoise-salad|Solata s tuno, krompirjem in stročjim fižolom|prep|#5f8a5a|30|riba|3 dni v hladilniku|Navdih: francoska nicoise. Preliv hrani posebej in ga dodaj pred jedjo.
+i tuna v lastnem soku,110,g,k; mlad krompir,180,g,z; stročji fižol,80,g,z; jajca,1,kos,l; češnjev paradižnik,80,g,z; olive,20,g,k; rdeča čebula,0.15,kos,z; olivno olje,1,žlica,k; gorčica,0.5,žlička,k; balzamični kis,1,žlička,k
+- Mlad krompir prereži na pol in ga kuhaj 15 minut, zadnjih 5 minut dodaj stročji fižol. Odcedi in ohladi. {15}
+- Jajce kuhaj 9 minut, ohladi, olupi in razpolovi. {9}
+- Olivno olje, gorčico in balzamični kis zmešaj v preliv. {2}
+- Češnjev paradižnik razpolovi, rdečo čebulo nareži na tanke rezine, tuno odcedi. {3}
+- V posode razporedi krompir, stročji fižol, paradižnik, olive, čebulo, tuno in jajce, preliv daj v manjšo posodico. {3}
+
+@rice-salad|Riževa solata s piščancem, grahom in koruzo|prep|#c9a64a|30|piscanec|3 dni v hladilniku|Navdih: italijanska insalata di riso. Riž skuhaj nekoliko bolj al dente, da ostane rahel tudi v hladilniku.
+i piščančje prsi,130,g,m; riž basmati,60,g,t; grah (zamrznjen),50,g,k; koruza (konzerva),50,g,k; rdeča paprika,0.3,kos,z; kisle kumarice,30,g,k; mozzarella mini kroglice,40,g,l; olivno olje,1,žlica,k; limona,0.25,kos,z; origano,0.5,žlička,s
+- Riž skuhaj v multicookerju, ga razprostri po pladnju in ohladi. {15}
+- Grah prelij z vrelo vodo, pusti 2 minuti in odcedi. {2}
+- Piščanca začini z origanom in ga v ponvi peci 10 minut, nato ga ohladi in nareži na kocke. {10}
+- Papriko in kisle kumarice nareži na majhne kocke. {4}
+- Zmešaj riž, piščanca, grah, koruzo, papriko, kumarice in mozzarello ter prelij z olivnim oljem in limoninim sokom. {2}
+- Razdeli v posode.
+
+@mexican-chicken-salad|Mehiška solata s piščancem, fižolom in koruzo|prep|#b8452e|25|piscanec|3 dni v hladilniku|Hladna različica burrito bowla. Tortilja čips dodaj šele pred jedjo, da ostane hrustljav.
+i piščančje prsi,130,g,m; črni fižol (konzerva),80,g,k; koruza (konzerva),60,g,k; češnjev paradižnik,80,g,z; rdeča paprika,0.3,kos,z; rdeča čebula,0.15,kos,z; naribani sir (gauda ali cheddar),20,g,l; grški jogurt,40,g,l; salsa,1,žlica,k; limona,0.25,kos,z; mleta kumina,0.5,žlička,s; dimljena paprika,0.5,žlička,s; tortilja čips,15,g,t
+- Piščanca začini s kumino, dimljeno papriko in soljo ter ga v ponvi peci 10 minut, nato ga nareži na trakove. {10}
+- Fižol in koruzo odcedi in splakni. {2}
+- Paradižnik razpolovi, papriko in rdečo čebulo nareži na kocke. {4}
+- Grški jogurt zmešaj s salso in limoninim sokom v preliv. {2}
+- V posode razporedi fižol, koruzo, zelenjavo, piščanca in sir, preliv in čips daj posebej. {3}
+
+@potato-chicken-salad|Krompirjeva solata s piščancem in kislimi kumaricami|prep|#9a8a4a|30|piscanec|3 dni v hladilniku|Domača krompirjeva solata, nadgrajena s piščancem in jajcem za več beljakovin.
+i piščančje prsi,130,g,m; krompir,200,g,z; jajca,1,kos,l; kisle kumarice,40,g,k; rdeča čebula,0.2,kos,z; motovilec ali rukola,20,g,z; jabolčni kis,1,žlica,k; olivno olje,1,žlica,k; gorčica,0.5,žlička,k; svež peteršilj,0.15,šopek,z
+- Krompir olupi, nareži na kocke in ga kuhaj v slani vodi 12 minut, da je mehak. Odcedi. {12}
+- Jajce kuhaj 10 minut, ohladi, olupi in nareži. {10}
+- Piščanca začini in ga v ponvi peci 10 minut, nato ga nareži na kocke. {10}
+- Še topel krompir prelij z jabolčnim kisom, olivnim oljem, gorčico, soljo in poprom ter pusti, da vpije preliv. {3}
+- Primešaj piščanca, narezane kisle kumarice, rdečo čebulo in peteršilj, nazadnje jajce. {3}
+- Razdeli v posode, motovilec dodaj pred jedjo.

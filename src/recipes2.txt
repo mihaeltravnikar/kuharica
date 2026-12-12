@@ -1,0 +1,177 @@
+@freezer-burrito|Zamrznjeni burritoji s piščancem in rižem|prep|#c8702e|45|piscanec|Zamrzne do 3 mesece · v hladilniku 4 dni|Zavij v papir za peko in folijo; iz zamrzovalnika 3 min v mikrovalovki, nato 2 min v ponvi.
+i piščančje prsi,150,g,m; čebula,0.2,kos,z; rdeča paprika,0.25,kos,z; riž basmati,40,g,t; črni fižol (konzerva),50,g,k; salsa,2,žlica,k; velike tortilje,1,kos,t; naribani sir (gauda ali cheddar),30,g,l; mleta kumina,0.5,žlička,s; čili v prahu,0.5,žlička,s
+- Riž skuhaj v multicookerju. {15}
+- Piščanca daj v multicooker z začimbami, salso in 80 ml vode. Pressure 10 min, tlak sprosti ročno, nato ga natrgaj. {12}
+- Prepraži čebulo in papriko ter primešaj fižol. {5}
+- Na sredino tortilje daj riž, piščanca, fižol in sir.
+- Zavij stranice navznoter in tesno zvij.
+- Burrito na suhi ponvi zapeci na spoju, da se zapre, nato ohladi in zavij. {3}
+
+@beef-burrito|Goveji burrito z rižem in fižolom|prep|#8f4a2a|35|govedina|Zamrzne do 3 mesece · v hladilniku 4 dni|Odličen za petek po treningu.
+i mleto goveje meso,130,g,m; čebula,0.2,kos,z; riž basmati,40,g,t; rdeči fižol (konzerva),60,g,k; pasirani paradižnik,50,g,k; velike tortilje,1,kos,t; naribani sir (gauda ali cheddar),30,g,l; mleta kumina,0.5,žlička,s; dimljena paprika,0.5,žlička,s; čili v prahu,0.5,žlička,s
+- Riž skuhaj v multicookerju. {15}
+- Meso zapeci s čebulo in začimbami. {7}
+- Dodaj fižol in pasirani paradižnik ter kuhaj, da se zgosti. {5}
+- Na tortiljo daj riž, meso in sir, zavij stranice in tesno zvij.
+- Zapeci na suhi ponvi s spojem navzdol. {3}
+
+@tinga-wrap|Chicken tinga wrap|prep|#b8402a|35|piscanec|3 dni v hladilniku · nadev zamrzne|Nadev pogrej, solato in wrap sestavi pred jedjo.
+i piščančje prsi,150,g,m; čebula,0.25,kos,z; česen,1,strok,z; rimska solata,0.15,kos,z; češnjev paradižnik,38,g,z; velike tortilje,1,kos,t; pasirani paradižnik,80,g,k; chipotle v omaki (ali dimljena paprika in čili),1,žlička,k; kisla smetana,30,g,l; origano,0.5,žlička,s
+- Piščanca kuhaj v slani vodi ali v multicookerju (Pressure 10 min) in ga natrgaj. {12}
+- Na olju prepraži narezano čebulo in česen. {5}
+- Dodaj pasirani paradižnik, chipotle in origano ter kuhaj. {5}
+- Primešaj piščanca in kuhaj, da se omaka vpije. {5}
+- Pakiraj nadev posebej, tortiljo, solato, paradižnik in kislo smetano ločeno.
+
+@greek-wrap|Grški piščančji wrap s tzatzikijem|prep|#3d7ea6|25|piscanec|3 dni v hladilniku|Hladen wrap, zvij ga zjutraj.
+i piščančje prsi,140,g,m; kumara,0.25,kos,z; paradižnik,0.5,kos,z; rdeča čebula,0.1,kos,z; rimska solata,0.15,kos,z; česen,1,strok,z; velike tortilje,1,kos,t; grški jogurt,60,g,l; feta,20,g,l; origano,1,žlička,s; limona,0.15,kos,z
+- Piščanca mariniraj v limoni, origanu in soli ter ga speci. {12}
+- Za tzatziki naribaj kumaro, jo ožmi in zmešaj z jogurtom in česnom.
+- Nareži paradižnik, čebulo in solato.
+- Piščanca nareži na trakove.
+- Tortiljo premaži s tzatzikijem, obloži in tesno zvij.
+
+@hoisin-wrap|Hoisin piščančji wrap|prep|#a8582a|20|piscanec|3 dni v hladilniku|Hladen, hrustljav in zelo hiter.
+i piščančje prsi,140,g,m; kumara,0.25,kos,z; korenje,0.5,kos,z; rdeče zelje,40,g,z; spomladanska čebula,0.2,šopek,z; velike tortilje,1,kos,t; hoisin omaka,1.5,žlica,k; sojina omaka,1,žlička,k; sezam,1,žlička,s
+- Piščanca nareži na trakove in ga speci. {8}
+- Na koncu dodaj polovico hoisina in sojino omako, da se oplašči. {1}
+- Korenje, kumaro, zelje in spomladansko čebulo nareži na tanke trakove.
+- Tortiljo premaži s preostalim hoisinom.
+- Obloži s piščancem in zelenjavo, potresi s sezamom in zvij.
+
+@club-wrap|Piščančji club wrap|prep|#c9a54a|15|piscanec|3 dni v hladilniku|Brez kuhanja, pripraviš ga v 15 minutah.
+i piščančja šunka,120,g,m; dimljene piščančje prsi,20,g,m; paradižnik,0.5,kos,z; rimska solata,0.15,kos,z; češnjev paradižnik,38,g,z; velike tortilje,1,kos,t; sir v rezinah,1,kos,l; light majoneza,1,žlica,l; gorčica,1,žlička,k
+- Dimljene piščančje prsi narezane na trakove na hitro popeci v ponvi. {3}
+- Majonezo zmešaj z gorčico.
+- Tortiljo premaži z omako, obloži s piščančjo šunko, sirom, dimljenim piščancem, solato in paradižnikom.
+- Paradižnik dodaj zjutraj, nato wrap tesno zvij in prereži.
+
+@lo-mein|Piščančji lo mein|prep|#b07a3a|25|piscanec|4 dni v hladilniku|Rezanci se ne zlepijo, če jih premešaš s kapljico olja.
+i piščančje prsi,150,g,m; korenje,0.33,kos,z; rdeča paprika,0.33,kos,z; zelje,60,g,z; spomladanska čebula,0.2,šopek,z; česen,1,strok,z; ingver,5,g,z; jajčni rezanci,80,g,t; sojina omaka,1.5,žlica,k; ostrigina omaka,1,žlica,k; sezamovo olje,1,žlička,k; rjavi sladkor,1,žlička,s
+- Rezance skuhaj po navodilih, odcedi in premešaj s sezamovim oljem. {5}
+- Piščanca nareži na trakove in ga na močnem ognju zapeci. {6}
+- Dodaj korenje, papriko, zelje, česen in ingver. {4}
+- Dodaj rezance, omake in sladkor ter vse premešaj na močnem ognju. {2}
+- Potresi s spomladansko čebulo in razdeli v posode.
+
+@dan-dan|Dan dan rezanci s svinjino|prep|#b8402e|25|svinjina|3 dni v hladilniku|Pekoče, zato uravnavaj čili po okusu.
+i mleto svinjsko meso,120,g,m; mlada špinača,80,g,z; spomladanska čebula,0.2,šopek,z; česen,1,strok,z; jajčni rezanci,80,g,t; arašidovo maslo,1,žlica,s; sojina omaka,1.5,žlica,k; rižev kis,1,žlička,k; čili olje,1,žlička,k; sezamovo olje,1,žlička,k; rjavi sladkor,1,žlička,s
+- Zmešaj arašidovo maslo, sojino omako, kis, čili olje, sladkor in 3 žlice tople vode.
+- Meso z česnom zapeci, da je hrustljavo. {8}
+- Rezance skuhaj, zadnjo minuto dodaj špinačo. {5}
+- Rezance premešaj z omako in obloži z mesom.
+- Potresi s spomladansko čebulo.
+
+@chow-mein|Govedina chow mein|prep|#7a4a2a|25|govedina|3 dni v hladilniku|Meso reži tanko, prečno na vlakna.
+i goveji zrezek (pljučna ali hrbet),130,g,m; bučka,60,g,z; zelje,60,g,z; korenje,0.33,kos,z; čebula,0.25,kos,z; česen,1,strok,z; jajčni rezanci,80,g,t; sojina omaka,1.5,žlica,k; ostrigina omaka,1,žlica,k; koruzni škrob,1,žlička,s
+- Meso nareži na tanke trakove in ga povaljaj v škrobu.
+- Rezance skuhaj in odcedi. {5}
+- Meso na hitro zapeci in odstavi. {3}
+- Prepraži čebulo, korenje, zelje in česen. {4}
+- Dodaj rezance, bučko, meso in omake ter premešaj na močnem ognju. {3}
+
+@mapo-tofu|Mapo tofu z mletim govejim mesom|prep|#c23b2b|25|vege|4 dni v hladilniku|Tofu in meso skupaj dasta veliko beljakovin.
+i tofu,150,g,l; mleto goveje meso,80,g,m; česen,1,strok,z; ingver,5,g,z; spomladanska čebula,0.2,šopek,z; riž basmati,70,g,t; fižolova pasta (doubanjiang) ali gochujang,1,žlica,k; sojina omaka,1,žlica,k; piščančja jušna osnova,120,ml,k; koruzni škrob,1,žlička,s; kosmiči čilija,0.25,žlička,s
+- Skuhaj riž v multicookerju. {15}
+- Tofu nareži na kocke in ga za minuto potopi v vročo slano vodo.
+- Meso zapeci s česnom, ingverjem in čilijem. {6}
+- Dodaj pasto, sojino omako in osnovo, nato tofu. {5}
+- Zgosti s škrobom, zmešanim z malo vode, in potresi s spomladansko čebulo. {1}
+- Razdeli v posode z rižem.
+
+@sweet-sour|Sladko-kisli piščanec z ananasom|prep|#e07a2e|30|piscanec|4 dni v hladilniku|Ananas iz konzerve je čisto v redu.
+i piščančje prsi,170,g,m; rdeča paprika,0.5,kos,z; zelena paprika,0.33,kos,z; čebula,0.25,kos,z; ananas (konzerva),60,g,k; riž basmati,75,g,t; ketchup,1.5,žlica,k; rižev kis,1,žlica,k; sojina omaka,1,žlica,k; rjavi sladkor,1,žlička,s; koruzni škrob,1.5,žlička,s
+- Skuhaj riž. {15}
+- Piščanca nareži na kocke, povaljaj v škrobu in zapeci. {8}
+- Dodaj papriko, čebulo in ananas ter praži. {4}
+- Prilij zmes ketchupa, kisa, sojine omake, sladkorja in 3 žlic soka od ananasa ter kuhaj, da se zgosti. {2}
+- Razdeli v posode z rižem.
+
+@egg-roll-bowl|Egg roll bowl z govedino|prep|#8a9a4a|20|govedina|4 dni v hladilniku|Vse v eni ponvi, brez riža in zelo nasitno.
+i mleto goveje meso,130,g,m; zelje,150,g,z; korenje,0.5,kos,z; česen,1,strok,z; ingver,5,g,z; spomladanska čebula,0.2,šopek,z; jajca,1,kos,l; sojina omaka,1.5,žlica,k; rižev kis,1,žlička,k; sezamovo olje,1,žlička,k; sriracha,1,žlička,k
+- Meso zapeci s česnom in ingverjem. {7}
+- Dodaj na tanko narezano zelje in naribano korenje ter praži, da se zmehča. {6}
+- Ob strani ponve umešaj jajce. {2}
+- Začini s sojino omako, kisom in sezamovim oljem.
+- Razdeli v posode, sriracho nosi posebej.
+
+@barbacoa|Barbacoa govedina bowl|prep|#7a2e24|70|govedina|4 dni v hladilniku · zamrzne|Meso je odlično tudi za tacose ob vikendu.
+i goveje meso za golaž,150,g,m; čebula,0.25,kos,z; česen,2,strok,z; limona,0.25,kos,z; riž basmati,65,g,t; črni fižol (konzerva),50,g,k; chipotle v omaki (ali dimljena paprika in čili),1,žlička,k; jabolčni kis,1,žlica,k; mleta kumina,0.5,žlička,s; origano,0.5,žlička,s; lovorjev list,0.3,kos,s
+- Meso natri s kumino, origanom in soljo.
+- V multicooker daj meso, čebulo, česen, chipotle, kis, lovor in 60 ml vode na porcijo. Pressure 45 min, naravno sproščanje. {55}
+- Meso natrgaj in ga premešaj s sokom iz posode.
+- Skuhaj riž z limoninim sokom in mu primešaj fižol. {15}
+- Razdeli v posode.
+
+@chili-verde|Piščančji chili verde|prep|#5a8a3a|60|juha|4 dni v hladilniku · zamrzne|Zelena mehiška enolončnica, odlična s tortiljo.
+i piščančja bedra brez kosti,150,g,m; zelena paprika,0.5,kos,z; čebula,0.33,kos,z; česen,1,strok,z; limona,0.25,kos,z; svež koriander,0.15,šopek,z; zelena salsa (salsa verde),80,g,k; piščančja jušna osnova,150,ml,k; beli fižol (konzerva),60,g,k; mleta kumina,0.5,žlička,s
+- Meso nareži na kocke in ga zapeci v multicookerju na Sauté. {8}
+- Dodaj čebulo, papriko, česen in kumino. {3}
+- Prilij salso verde in osnovo. Pressure 10 min, naravno sproščanje 5 min. {15}
+- Dodaj fižol, limonin sok in koriander.
+- Razdeli v posode.
+
+@albondigas|Albóndigas juha z mesnimi kroglicami|prep|#c8702e|40|juha|4 dni v hladilniku · zamrzne|Mehiška juha z mesnimi kroglicami in rižem.
+i mleto goveje meso,130,g,m; jajca,0.25,kos,l; korenje,0.5,kos,z; bučka,0.33,kos,z; čebula,0.25,kos,z; česen,1,strok,z; svež koriander,0.1,šopek,z; riž basmati,25,g,t; pasirani paradižnik,100,g,k; goveja jušna osnova,300,ml,k; mleta kumina,0.5,žlička,s; origano,0.5,žlička,s
+- Meso zmešaj z jajcem, polovico riža, kumino in soljo ter oblikuj majhne kroglice.
+- V multicookerju prepraži čebulo, česen, korenje. {4}
+- Dodaj pasirani paradižnik, osnovo, origano in kroglice. Pressure 8 min, tlak sprosti ročno. {10}
+- Dodaj bučko in preostali riž ter kuhaj na Sauté. {10}
+- Potresi s koriandrom.
+
+@dumplings|Kitajski cmoki s svinjino (jiaozi)|vikend|#d9c08a|60|svinjina|Pojej takoj · surove zamrzni|Naredi dvojno količino in polovico zamrzni.
+i mleto svinjsko meso,130,g,m; zelje,60,g,z; spomladanska čebula,0.25,šopek,z; ingver,5,g,z; česen,1,strok,z; listi za cmoke (gyoza),12,kos,t; sojina omaka,1.5,žlica,k; rižev kis,1,žlica,k; sezamovo olje,1,žlička,k; čili olje,1,žlička,k
+- Zelje drobno nasekljaj, posoli in ožmi.
+- Zmešaj meso, zelje, čebulo, ingver, česen, pol sojine omake in sezamovo olje.
+- Na vsak list daj žličko nadeva, rob namoči in zapri v polmesec.
+- Cmoke speci na olju, da so spodaj zlati. {3}
+- Prilij 50 ml vode, pokrij in kuhaj na pari. {6}
+- Zmešaj preostalo sojino omako, kis in čili olje za pomakanje.
+
+@wonton-soup|Juha s piščančjimi wontoni|vikend|#c9a54a|45|juha|Pojej takoj|Lažja vikend večerja.
+i mleto piščančje meso,150,g,m; mlada špinača,80,g,z; spomladanska čebula,0.25,šopek,z; ingver,8,g,z; listi za wontone,10,kos,t; piščančja jušna osnova,400,ml,k; sojina omaka,1,žlica,k; sezamovo olje,1,žlička,k
+- Meso zmešaj s polovico ingverja, spomladanske čebule in sojine omake.
+- Na vsak list daj žličko nadeva in ga zapri v cmok.
+- Osnovo zavri s preostalim ingverjem in sojino omako. {5}
+- Wontone kuhaj v osnovi, da priplavajo. {5}
+- Dodaj špinačo za zadnjo minuto in pokapaj s sezamovim oljem. {1}
+
+@al-pastor|Tacos al pastor|vikend|#e07a2e|40|svinjina|Pojej takoj|Ananas na hitro zapeci, da se karamelizira.
+i svinjska plečka brez kosti,150,g,m; ananas (konzerva),60,g,k; čebula,0.25,kos,z; svež koriander,0.15,šopek,z; limona,0.33,kos,z; mini tortilje,3,kos,t; chipotle v omaki (ali dimljena paprika in čili),1,žlička,k; česen,1,strok,z; jabolčni kis,1,žlica,k; mleta kumina,0.5,žlička,s; origano,0.5,žlička,s
+- Meso nareži na zelo tanke rezine.
+- Mariniraj ga v chipotleju, česnu, kisu, kumini, origanu, soli in malo soka od ananasa vsaj 20 min. {20}
+- Speci ga na zelo vroči ponvi v delih, da je hrustljavo. {8}
+- Na isti ponvi zapeci ananas. {3}
+- Tortilje pogrej in jih napolni z mesom, ananasom, čebulo, koriandrom in limono.
+
+@birria|Birria tacos z juho za pomakanje|vikend|#8a2e24|90|govedina|Meso 4 dni v hladilniku|Multicooker skrajša kuhanje s 3 ur na 1 uro.
+i goveje meso za golaž,170,g,m; čebula,0.33,kos,z; česen,2,strok,z; svež koriander,0.15,šopek,z; limona,0.33,kos,z; mini tortilje,3,kos,t; naribani sir (gauda ali cheddar),40,g,l; pelati (konzerva),80,g,k; chipotle v omaki (ali dimljena paprika in čili),1.5,žlička,k; goveja jušna osnova,200,ml,k; mleta kumina,0.5,žlička,s; origano,0.5,žlička,s; cimet,0.1,žlička,s
+- Meso zapeci v multicookerju na Sauté. {8}
+- Dodaj čebulo, česen, pelate, chipotle, začimbe in osnovo. Pressure 45 min, naravno sproščanje. {55}
+- Meso natrgaj, juho zmiksaj s paličnim mešalnikom.
+- Tortilje pomoči v maščobo z vrha juhe, napolni z mesom in sirom ter jih speci v ponvi. {6}
+- Postrezi z juho za pomakanje, čebulo, koriandrom in limono.
+
+@chimichanga|Chimichanga iz pečice|vikend|#d98a3a|40|piscanec|Pojej takoj|Hrustljava kot ocvrta, a iz pečice.
+i piščančje prsi,140,g,m; čebula,0.2,kos,z; črni fižol (konzerva),60,g,k; salsa,3,žlica,k; velike tortilje,1,kos,t; naribani sir (gauda ali cheddar),35,g,l; kisla smetana,30,g,l; mleta kumina,0.5,žlička,s; olivno olje,1,žlička,k
+- Piščanca skuhaj v multicookerju s kumino in salso (Pressure 10 min) in ga natrgaj. {12}
+- Pečico segrej na 220 °C. Zmešaj piščanca, fižol, čebulo in sir.
+- Napolni tortilje in jih zvij kot burrito.
+- Premaži z oljem in peci s spojem navzdol, da so zlate. {15}
+- Postrezi s salso in kislo smetano.
+
+@sizzling-fajitas|Piščančji fajitas za na mizo|vikend|#c8402e|30|piscanec|Pojej takoj|Vsak si sam sestavi svoje.
+i piščančje prsi,170,g,m; rdeča paprika,0.5,kos,z; zelena paprika,0.33,kos,z; čebula,0.33,kos,z; limona,0.33,kos,z; češnjev paradižnik,50,g,z; mini tortilje,3,kos,t; kisla smetana,30,g,l; salsa,2,žlica,k; dimljena paprika,0.5,žlička,s; mleta kumina,0.5,žlička,s; čili v prahu,0.5,žlička,s
+- Piščanca nareži na trakove in ga mariniraj v začimbah, limoni in olju.
+- Na zelo vroči ponvi zapeci piščanca. {6}
+- Na isti ponvi zapeci papriko in čebulo, da sta rahlo ožgani. {6}
+- Vrni piščanca in prinesi ponev na mizo.
+- Postrezi s tortiljami, češnjevim paradižnikom, salso in kislo smetano.
+
+@huevos-rancheros|Huevos rancheros|vikend|#d9a52e|25|vege|Pojej takoj|Mehiški vikend zajtrk.
+i jajca,2,kos,l; mini tortilje,2,kos,t; črni fižol (konzerva),80,g,k; pelati (konzerva),120,g,k; čebula,0.2,kos,z; česen,1,strok,z; češnjev paradižnik,50,g,z; feta,25,g,l; svež koriander,0.1,šopek,z; mleta kumina,0.5,žlička,s; čili v prahu,0.25,žlička,s
+- Prepraži čebulo in česen, dodaj pelate in začimbe ter kuhaj v omako. {10}
+- Fižol segrej in ga rahlo pretlači. {3}
+- Tortilje zapeci na suhi ponvi. {2}
+- Jajca speci na oko. {4}
+- Na tortiljo daj fižol, jajce in omako, potresi s feto, češnjevim paradižnikom in koriandrom.
