@@ -1,5 +1,8 @@
 # Zgodovina sprememb
 
+## v2.6.2 – 14. 12. 2026
+- Marry me chicken soup: dodani njoki (100 g na porcijo), nov korak za kuhanje njokov, posodobljena hranilna vrednost (54 g beljakovin, ~620 kcal) in rok hranjenja (3 dni, ni za zamrzovanje)
+
 ## v2.6.1 – 12. 12. 2026
 - Popravek: obdobje plana na PDF je enako kot v appu (ponedeljek – nedelja, 14 dni); ime datoteke vsebuje ponedeljek začetka plana
 
