@@ -473,7 +473,7 @@ function pickWeek(){
 
 const frac=v=>{const w=Math.floor(v),f=v-w;const m=f<.13?'':f<.38?'¼':f<.63?'½':f<.88?'¾':'';const W=f>=.88?w+1:w;return (W?W:'')+(m?(W?' ':'')+m:'')||'0'};
 function fmt(q,u,buy){
- if(u==='g'||u==='ml'){const r=q<30?5:q<300?10:50;return Math.max(r,Math.round(q/r)*r)+' '+u}
+ if(u==='g'||u==='ml'){const r=q<15?1:q<30?5:q<300?10:50;return Math.max(r,Math.round(q/r)*r)+' '+u}
  if(u==='kos'||u==='šopek'||u==='strok'){if(buy){const n=Math.ceil(q-.05);return n+' '+(u==='kos'?'kos':u==='strok'?(n===1?'strok':n<5?'stroki':'strokov'):(n===1?'šopek':'šopki'))}return frac(q)+' '+(u==='kos'?'kos':u)}
  return frac(q)+' '+u;
 }
@@ -523,9 +523,10 @@ function renderWeek(){
 }
 
 const CK=()=>S.src==='plan'?S.checkedP:S.checked;
-const srcItems=()=>S.src==='plan'?planItems(curP()):SLOTS.map(x=>({r:B[S.plan[x.k].r],s:S.plan[x.k].s}));
+const srcItems=()=>S.src==='plan'?planItems(curP()):SLOTS.map(x=>({r:B[S.plan[x.k].r],s:FS(S.plan[x.k].r,S.plan[x.k].s)}));
 function shopping(){return shoppingOf(srcItems())}
-const planItems=P=>P.mp.map((p,i)=>p&&({r:B[p.r],s:p.s,w:WK(i)})).filter(Boolean);
+const FS=(id,s)=>(B[id]&&B[id].fixS)||s;
+const planItems=P=>P.mp.map((p,i)=>p&&({r:B[p.r],s:FS(p.r,p.s),w:WK(i)})).filter(Boolean);
 function planCost(P){return shoppingOf(planItems(P)).filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0)}
 function shoppingOf(L){const m={};L.forEach(p=>{const r=p.r;if(!r)return;r.ing.forEach(([n,q,u,a])=>{if(/^(mlačna |topla )?voda$/.test(n))return;const k=n+'|'+u;(m[k]=m[k]||{k,n,u,a,q:0,from:new Set(),wk:0}).q+=q*p.s;m[k].from.add(r.n);m[k].wk|=(p.w?2:1)})});return Object.values(m)}
 function listDone(){const C=CK(),v=shopping().filter(i=>!S.hidePantry||i.a!=='s');const all=v.length+S.extra.length;return all>0&&v.every(i=>C[i.k])&&S.extra.every(e=>e.d)}
@@ -577,7 +578,7 @@ function renderList(){
 
 const MPK=['mo','tu','we','th','fr','sl','nl'];
 const costL=L=>shoppingOf(L).filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0);
-const baseItems=base=>base.map((p,j)=>p&&p.r&&B[p.r]&&{r:B[p.r],s:p.s,w:WK(j)}).filter(Boolean);
+const baseItems=base=>base.map((p,j)=>p&&p.r&&B[p.r]&&{r:B[p.r],s:FS(p.r,p.s),w:WK(j)}).filter(Boolean);
 const smartOn=()=>S.save!==false&&Object.keys(PR).length>0;
 function poolFor(test,used){const a0=R.filter(r=>test(r)&&okSeason(r)&&!used.has(r.id)),ok=a0.filter(r=>!RT(r.id)||RT(r.id)>2);return (ok.length?ok:a0).filter(fresh)}
 function pickSmart(test,used,base,i){if(!smartOn())return pickOne(test,used);const pool=poolFor(test,used);if(!pool.length)return pickOne(test,used);
@@ -630,7 +631,7 @@ function renderPlan(){
  const C=planCtx();const slot=i=>{const p=S.mp[i],lab=MPD[DI(i)],dt=dshort(C.dates[i]);if(!p)return `<div class="slot0"><button class="sa" data-pick="${i}">${ic('plus')}<b>${lab[1]}</b><span>${dt} · dodaj recept</span></button><button class="own" data-auto="${i}">${ic('swap')}Zgeneriraj sam</button></div>`;
   if(p.own!==undefined)return `<article class="card pc ownc"><div class="ownp">${ic('pen')}</div><div class="bd"><div class="when"><span>${lab[0]} ${dt}</span><button class="x" data-mprm="${i}" aria-label="Odstrani iz plana">×</button></div><h3>Naredim sam</h3><input class="owni" data-ownname="${i}" value="${esc(p.own)}" placeholder="Kaj boš skuhal? (neobvezno)" aria-label="Ime jedi"><p class="lead" style="margin:6px 0 0;font-size:13px">Brez recepta, ne gre na nakupovalni seznam.</p></div></article>`;
   const r=B[p.r]||R[0];
-  return `<article class="card pc">${photo(r,1)}<div class="bd"><div class="when"><span>${lab[0]} ${dt}</span><span class="wa"><button class="x sw" data-auto="${i}" aria-label="Zamenjaj z drugim receptom" title="Zamenjaj z drugim receptom">${ic('swap')}</button><button class="x" data-mprm="${i}" aria-label="Odstrani iz plana">×</button></span></div><h3>${esc(r.n)}</h3><div class="meta"><span>${ic('clock')}${r.min} min</span><span class="${isHP(r)?'p':''}">${ic('bolt')}${r.p} g</span></div></div><div class="acts"><button class="ib pri" data-open="${esc(r.id)}" data-s="${p.s}" aria-label="Recept" title="Recept">${ic('book')}</button><span class="sp"></span><div class="step"><button data-mpdec="${i}" aria-label="Manj porcij">−</button><span>${p.s}</span><button data-mpinc="${i}" aria-label="Več porcij">+</button></div></div></article>`};
+  return `<article class="card pc">${photo(r,1)}<div class="bd"><div class="when"><span>${lab[0]} ${dt}</span><span class="wa"><button class="x sw" data-auto="${i}" aria-label="Zamenjaj z drugim receptom" title="Zamenjaj z drugim receptom">${ic('swap')}</button><button class="x" data-mprm="${i}" aria-label="Odstrani iz plana">×</button></span></div><h3>${esc(r.n)}</h3><div class="meta"><span>${ic('clock')}${r.min} min</span><span class="${isHP(r)?'p':''}">${ic('bolt')}${r.p} g</span></div></div><div class="acts"><button class="ib pri" data-open="${esc(r.id)}" data-s="${FS(p.r,p.s)}" aria-label="Recept" title="Recept">${ic('book')}</button><span class="sp"></span><div class="step"><button data-mpdec="${i}" aria-label="Manj porcij">−</button><span>${FS(p.r,p.s)}</span><button data-mpinc="${i}" aria-label="Več porcij">+</button></div></div></article>`};
  return `<section class="sec"><div class="sh"><div><h2>Moj plan</h2>${planTabs()}<p class="lead">${C.when?`Naslednje kuhanje po tem planu je ${C.when}, za ${C.next==='s'?'četrtek in petek':'ponedeljek, torek in sredo'}.`:'Ta plan je končan.'} Plan je za 2 tedna: en nakup ali naročilo na 14 dni.</p></div>
   <div class="row"><button class="btn tom" data-gen="${n&&n<14?'fill':'all'}">${ic('swap')}${n===0?'Zgeneriraj 2-tedenski plan':n<14?'Zapolni prazne dni':'Zgeneriraj nov plan'}</button>${S.mpPrev?`<button class="ib ghost" data-undo="1">Razveljavi</button>`:''}<span class="pill">${n} / 14 jedi</span>${n?`<span class="pill hp">${ic('bolt')}${tp} g beljakovin skupaj</span>`:''}</div>
   <div class="budget"><label class="sw"><input type="checkbox" data-save ${S.save!==false?'checked':''}><span>Varčni način</span></label>${S.save!==false?`<label>meja <input type="number" min="40" step="10" inputmode="numeric" data-budget value="${S.budget||150}"> € / 2 tedna</label>`:''}${n&&Object.keys(PR).length?(()=>{const c=planCost(curP()),over=S.save!==false&&c>(S.budget||150);return `<span class="pill ${over?'over':'okb'}">${ic('cart')}~${eur(c)}${S.save!==false?(over?' · nad mejo':' · v meji'):''}</span>`})():''}<span class="lead" style="margin:0;font-size:13px">${S.save!==false?'Generator izbira jedi, ki si delijo sestavine, in ostane pod mejo.':'Generator izbira samo po raznolikosti in oceni.'}</span></div></div>
@@ -691,7 +692,7 @@ const stepQty=(r,i,s)=>stepIngs(r)[i].map(j=>{const [n,q,u]=r.ing[j];return `<sp
 const stepMin=m=>m?`<span class="min">${ic('clock')}${m} min</span>`:`<span class="min est">${ic('clock')}~2 min</span>`;
 /* recipe detail */
 let cur={r:null,s:1};
-function openRecipe(id,s){const r=B[id];if(!r)return;cur={r,s:s||(r.type==='prep'?2:3)};drawRecipe();showOv()}
+function openRecipe(id,s){const r=B[id];if(!r)return;cur={r,s:r.fixS||s||(r.type==='prep'?2:3)};drawRecipe();showOv()}
 function showOv(){$('ov').classList.add('on');document.body.style.overflow='hidden'}
 function drawRecipe(){
  const {r,s}=cur,f=S.fav.includes(r.id);
@@ -743,7 +744,7 @@ document.addEventListener('click',e=>{
  if(d.auto!==undefined){const i=+d.auto,old=S.mp[i];const used=new Set();S.P.forEach(P=>P.mp.forEach(p=>p&&p.r&&used.add(p.r)));const x=SLOTS.find(y=>y.k===MPK[DI(i)]);const id=pickSmart(testFor(x,false),used,S.mp.map((p,j)=>j===i?null:p),i);if(!id){toast('Ni več prostih receptov za ta dan');return}S.mp[i]={r:id,s:old&&old.s||(isWE(i)?3:2)};markUsed([id]);save();render();toast((old&&old.r?'Zamenjano: ':'Dodano: ')+B[id].n);return}
  if(d.own!==undefined){S.mp[+d.own]={own:'',s:isWE(+d.own)?3:2};save();render();setTimeout(()=>{const x=document.querySelector(`[data-ownname="${d.own}"]`);x&&x.focus()},50);return}
  if(d.mprm!==undefined){S.mp[+d.mprm]=null;save();render();return}
- if(d.mpinc!==undefined||d.mpdec!==undefined){const i=+(d.mpinc??d.mpdec),p=S.mp[i];p.s=Math.max(1,Math.min(12,p.s+(d.mpinc!==undefined?1:-1)));save();render();return}
+ if(d.mpinc!==undefined||d.mpdec!==undefined){const i=+(d.mpinc??d.mpdec),p=S.mp[i];if(B[p.r]&&B[p.r].fixS){toast(B[p.r].n+' je vedno za '+B[p.r].fixS+' osebe');return}p.s=Math.max(1,Math.min(12,p.s+(d.mpinc!==undefined?1:-1)));save();render();return}
  if(d.mpclear){S.mp=Array(14).fill(null);S.checkedP={};save();render();return}
  if(d.src){S.src=d.src;save();render();return}
  if(d.psel!==undefined){S.sel=+d.psel;if(d.go==='nakup')S.src='plan';save();if(d.go&&view!==d.go){location.hash=d.go;return}render();return}
@@ -759,11 +760,11 @@ document.addEventListener('click',e=>{
  if(d.gen){S.mpPrev=JSON.parse(JSON.stringify(S.mp));const all=d.gen==='all';
   const wk=planCtx().dates[0].toDateString();if(S.genWeek!==wk)S.genUndo=null;S.genWeek=wk;if(all&&S.genUndo){Object.entries(S.genUndo).forEach(([k,v])=>{if(v)S.used[k]=v;else delete S.used[k]})}S.mp=genPlan(all);const nu={};mpl().forEach(p=>{if(!(p.r in nu))nu[p.r]=(S.used||{})[p.r]||0});S.genUndo=nu;markUsed(mpl().map(p=>p.r));S.checkedP={};save();render();{const c=smartOn()?planCost(curP()):0;toast((all?'Nov plan je pripravljen':'Prazni dnevi so zapolnjeni')+(c?' · ~'+eur(c)+(c>S.budget?' (meje '+S.budget+' € ni bilo mogoče doseči)':''):''))}return}
  if(d.undo){if(S.mpPrev){S.mp=S.mpPrev;S.mpPrev=null;save();render();toast('Razveljavljeno')}return}
- if(d.gsess){const g=GROUPS.find(x=>x.id===d.gsess);const q2=g.idx.map(i=>S.mp[i]).filter(Boolean).map(p=>({r:B[p.r],s:p.s})).filter(x=>x.r);if(q2.length)startCook(q2,(g.k==='n'?'Nedeljsko kuhanje':'Sredino kuhanje')+(g.w?' · 2. teden':''));return}
- if(d.session==='p'){const q2=mpl().map(p=>({r:B[p.r],s:p.s})).filter(x=>x.r);if(q2.length)startCook(q2,'Kuhanje po planu');return}
+ if(d.gsess){const g=GROUPS.find(x=>x.id===d.gsess);const q2=g.idx.map(i=>S.mp[i]).filter(Boolean).map(p=>({r:B[p.r],s:FS(p.r,p.s)})).filter(x=>x.r);if(q2.length)startCook(q2,(g.k==='n'?'Nedeljsko kuhanje':'Sredino kuhanje')+(g.w?' · 2. teden':''));return}
+ if(d.session==='p'){const q2=mpl().map(p=>({r:B[p.r],s:FS(p.r,p.s)})).filter(x=>x.r);if(q2.length)startCook(q2,'Kuhanje po planu');return}
  if(d.session){const xs=PREP.filter(x=>x.cook===d.session);startCook(xs.map(x=>({r:B[S.plan[x.k].r],s:S.plan[x.k].s})).filter(x=>x.r),d.session==='n'?'Nedeljsko kuhanje':'Sredino kuhanje');return}
  if('close' in d){close();return}
- if(d.rs){cur.s=Math.max(1,Math.min(12,cur.s+ +d.rs));drawRecipe();return}
+ if(d.rs){if(cur.r.fixS){toast('Ta recept je vedno za '+cur.r.fixS+' osebe');return}cur.s=Math.max(1,Math.min(12,cur.s+ +d.rs));drawRecipe();return}
  if('startcook' in d){startCook([{r:cur.r,s:cur.s}],cur.r.n);return}
  if(d.cs){const N=ck.steps.length-1;if(+d.cs>0&&ck.i>=N){close();toast('Dober tek!');return}ck.i=Math.max(0,ck.i+ +d.cs);drawCook();return}
  if(t.id==='tgo'){if(tick){clearInterval(tick);tick=null;t.textContent='Nadaljuj';return}const c=$('clk');t.textContent='Ustavi';tick=setInterval(()=>{left--;const m=Math.floor(Math.max(0,left)/60),s=Math.max(0,left)%60;c.textContent=m+':'+String(s).padStart(2,'0');if(left<=0){clearInterval(tick);tick=null;c.classList.add('end');c.textContent='Gotovo';t.textContent='Znova';left=ck.steps[ck.i].m*60;beep()}},1000);return}

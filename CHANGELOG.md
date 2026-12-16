@@ -1,5 +1,10 @@
 # Zgodovina sprememb
 
+## v2.7 – 16. 12. 2026
+- Domača pica je vedno za 3 osebe (tudi v planu in na nakupovalnem seznamu); okrogle količine: 400 g moke, 7 g kvasa, 260 ml vode, 200 g paradižnika, 250 g mozzarelle, 100 g šunke, 150 g šampinjonov
+- Recepti lahko imajo fiksno število porcij (polje fixS)
+- Majhne količine v gramih (pod 15 g) se zaokrožijo na 1 g namesto na 5 g
+
 ## v2.6.3 – 16. 12. 2026
 - Domača pica: mlačna voda je zdaj sestavina, ki se preračuna s porcijami (85 ml na porcijo, 260 ml za 400 g moke), in je vidna tudi v koraku; voda se ne dodaja na nakupovalni seznam
 
