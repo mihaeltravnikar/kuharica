@@ -1,5 +1,8 @@
 # Zgodovina sprememb
 
+## v2.6.3 – 16. 12. 2026
+- Domača pica: mlačna voda je zdaj sestavina, ki se preračuna s porcijami (85 ml na porcijo, 260 ml za 400 g moke), in je vidna tudi v koraku; voda se ne dodaja na nakupovalni seznam
+
 ## v2.6.2 – 14. 12. 2026
 - Marry me chicken soup: dodani njoki (100 g na porcijo), nov korak za kuhanje njokov, posodobljena hranilna vrednost (54 g beljakovin, ~620 kcal) in rok hranjenja (3 dni, ni za zamrzovanje)
 

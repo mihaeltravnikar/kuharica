@@ -527,7 +527,7 @@ const srcItems=()=>S.src==='plan'?planItems(curP()):SLOTS.map(x=>({r:B[S.plan[x.
 function shopping(){return shoppingOf(srcItems())}
 const planItems=P=>P.mp.map((p,i)=>p&&({r:B[p.r],s:p.s,w:WK(i)})).filter(Boolean);
 function planCost(P){return shoppingOf(planItems(P)).filter(i=>i.a!=='s').reduce((a,i)=>a+(cost(i)||0),0)}
-function shoppingOf(L){const m={};L.forEach(p=>{const r=p.r;if(!r)return;r.ing.forEach(([n,q,u,a])=>{const k=n+'|'+u;(m[k]=m[k]||{k,n,u,a,q:0,from:new Set(),wk:0}).q+=q*p.s;m[k].from.add(r.n);m[k].wk|=(p.w?2:1)})});return Object.values(m)}
+function shoppingOf(L){const m={};L.forEach(p=>{const r=p.r;if(!r)return;r.ing.forEach(([n,q,u,a])=>{if(/^(mlačna |topla )?voda$/.test(n))return;const k=n+'|'+u;(m[k]=m[k]||{k,n,u,a,q:0,from:new Set(),wk:0}).q+=q*p.s;m[k].from.add(r.n);m[k].wk|=(p.w?2:1)})});return Object.values(m)}
 function listDone(){const C=CK(),v=shopping().filter(i=>!S.hidePantry||i.a!=='s');const all=v.length+S.extra.length;return all>0&&v.every(i=>C[i.k])&&S.extra.every(e=>e.d)}
 let PR={},PRD='';
 const SPAR=q=>'https://online.spar.si/search?name='+encodeURIComponent(q);
